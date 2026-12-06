@@ -1997,6 +1997,17 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
           size: "725 KB",
         },
         {
+          label: "Lab Record: Exercises 1–9 with Results (Excel & Ofbiz)",
+          file: "/notes/sem5/operations-management/lab-record-exercises-1-9.pdf",
+          size: "1.9 MB",
+        },
+        {
+          label:
+            "Lab Excel Workbook: Exercises 1–4 (Break-Even, Forecasting, Aggregate Planning, Scheduling)",
+          file: "/notes/sem5/operations-management/lab-excel-workbook-exercises-1-4.xlsx",
+          size: "66 KB",
+        },
+        {
           // Hidden: unlocked by clicking "Contact" in the footer.
           label: "CIE & SEE Question Bank with Model Answers (Units I–V)",
           file: "/notes/sem5/operations-management/question-bank-model-answers.pdf",

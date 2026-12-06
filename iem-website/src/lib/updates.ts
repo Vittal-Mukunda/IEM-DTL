@@ -15,7 +15,9 @@ export type UpdateKind =
   | "Question paper"
   | "Notes"
   | "Slides"
-  | "Question bank";
+  | "Question bank"
+  | "Lab record"
+  | "Spreadsheet";
 
 export interface UpdateItem {
   /** Semester the material belongs to (3-8). */
@@ -25,7 +27,7 @@ export interface UpdateItem {
   /** What was added, e.g. "CIE 2 paper (16 Nov 2026)". */
   title: string;
   kind: UpdateKind;
-  /** PDF under /notes/, or an internal page for multi-file sets. */
+  /** File under /notes/ (usually a PDF), or an internal page for multi-file sets. */
   href: string;
   /** Optional hint where to find it inside the PDF. */
   note?: string;
@@ -51,6 +53,28 @@ const SEM3_CIE2 = "/notes/sem3/question-papers/cie-2.pdf";
 const SEM3_ELECTIVE_CIE2 = "/notes/sem3/electives/cie-2.pdf";
 
 export const studyUpdates: StudyUpdate[] = [
+  {
+    date: "2026-12-06",
+    summary: "Operations Management lab record and Excel workbook",
+    items: [
+      {
+        sem: 5,
+        course: "Operations Management",
+        title: "Lab record, exercises 1–9 with results",
+        kind: "Lab record",
+        href: `${OM}/lab-record-exercises-1-9.pdf`,
+        note: "Excel exercises (break-even, forecasting, aggregate planning, scheduling), MRP and Ofbiz",
+      },
+      {
+        sem: 5,
+        course: "Operations Management",
+        title: "Excel workbook for lab exercises 1–4",
+        kind: "Spreadsheet",
+        href: `${OM}/lab-excel-workbook-exercises-1-4.xlsx`,
+        note: "Downloads as .xlsx: one sheet per exercise, with charts and the Solver set-up",
+      },
+    ],
+  },
   {
     date: "2026-11-21",
     summary: "Entrepreneurship & IPR master notes",
