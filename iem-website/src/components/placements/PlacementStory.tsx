@@ -22,92 +22,91 @@ const GREEN = "var(--chart-green)";
 const BLUE = "var(--chart-blue)";
 const BLUE_SOFT = "var(--chart-blue-soft)";
 const AMBER = "var(--chart-amber)";
-const REST = "var(--chart-rest)";
 const INK = "var(--primary)";
 const MUTED = "var(--text-muted)";
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
 /* ── Placement index per batch ───────────────────────────── */
-const batches = batchOutcomes.map((b) => {
-  const counted = b.placed + b.higherStudies + b.entrepreneurs;
-  return {
-    ...b,
-    others: Math.max(0, b.finalYear - counted),
-    index: r2((counted / b.finalYear) * 100),
-  };
-});
+const batches = batchOutcomes.map((b) => ({
+  ...b,
+  index: r2(((b.placed + b.higherStudies + b.entrepreneurs) / b.finalYear) * 100),
+}));
 // Average of the rounded per-batch values, as the department reports it.
 const avgIndex = r2(
   batches.reduce((s, b) => s + b.index, 0) / batches.length,
 );
 
-const OUTCOME_KEYS = [
-  { key: "placed", label: "Placed", color: GREEN, text: "#fff" },
-  { key: "higherStudies", label: "Higher studies", color: BLUE, text: "#fff" },
-  { key: "entrepreneurs", label: "Entrepreneurship", color: AMBER, text: "#fff" },
-  { key: "others", label: "Others", color: REST, text: INK },
-] as const;
+/* ── Column chart, drawn at real pixel size ──────────────── */
 
-/* ── Package trend chart geometry (drawn at real pixel size) ── */
-const Y_MAX = 25;
-const Y_TICKS = [0, 5, 10, 15, 20, 25];
-const PAD = { l: 44, r: 16, t: 34, b: 40 };
-const INSET = 30; // keeps the first/last points clear of the axes
+type ColSeries = { label: string; color: string };
+type ColGroup = { label: string; sub?: string; values: number[] };
 
-function PackageTrendChart({
-  tip,
-  active,
-  onHover,
-  onSelect,
-}: {
-  tip: number;
-  active: number;
-  onHover: (i: number | null) => void;
-  onSelect: (i: number) => void;
-}) {
-  const reduced = useReducedMotion();
-  const boxRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(boxRef, { once: true, margin: "-60px" });
-  // Server and first client render use 720; the observer then sets the
-  // real width so text is drawn 1:1 instead of being scaled down.
-  const [w, setW] = useState(720);
-
+/** Width of the element, so SVG text is drawn 1:1 instead of being
+ *  scaled down on phones. Server and first client render use `initial`. */
+function useWidth(initial = 720) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(initial);
   useEffect(() => {
-    const el = boxRef.current;
+    const el = ref.current;
     if (!el) return;
     const ro = new ResizeObserver(([entry]) => {
-      setW(Math.max(280, Math.round(entry.contentRect.width)));
+      setW(Math.max(260, Math.round(entry.contentRect.width)));
     });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  return [ref, w] as const;
+}
+
+/** A column with a 4px rounded top and a square foot on the baseline. */
+function colPath(x: number, y: number, w: number, h: number) {
+  if (h <= 0) return "";
+  const r = Math.min(4, w / 2, h);
+  return `M ${r2(x)} ${r2(y + h)} V ${r2(y + r)} Q ${r2(x)} ${r2(y)} ${r2(x + r)} ${r2(y)} H ${r2(x + w - r)} Q ${r2(x + w)} ${r2(y)} ${r2(x + w)} ${r2(y + r)} V ${r2(y + h)} Z`;
+}
+
+function ColumnChart({
+  groups,
+  series: cols,
+  yMax,
+  yTicks,
+  unit,
+  fmt = (v) => String(v),
+  ariaLabel,
+  active,
+  onHover,
+  onSelect,
+}: {
+  groups: ColGroup[];
+  series: ColSeries[];
+  yMax: number;
+  yTicks: number[];
+  unit: string;
+  fmt?: (v: number) => string;
+  ariaLabel: string;
+  active?: number;
+  onHover?: (i: number | null) => void;
+  onSelect?: (i: number) => void;
+}) {
+  const reduced = useReducedMotion();
+  const [boxRef, w] = useWidth();
+  const inView = useInView(boxRef, { once: true, margin: "-60px" });
 
   const narrow = w < 480;
-  const H = narrow ? 280 : 320;
-  const innerW = w - PAD.l - PAD.r - INSET * 2;
-  const innerH = H - PAD.t - PAD.b;
-  const xAt = (i: number) =>
-    r2(
-      PAD.l +
-        INSET +
-        (series.length === 1 ? innerW / 2 : (i / (series.length - 1)) * innerW),
-    );
-  const yAt = (v: number) => r2(PAD.t + (1 - v / Y_MAX) * innerH);
+  const fs = narrow ? 12 : 13;
+  const hasSub = groups.some((g) => g.sub);
+  const H = narrow ? 260 : 300;
+  const PAD = { l: 34, r: 6, t: 34, b: hasSub ? 50 : 32 };
+  const plotW = w - PAD.l - PAD.r;
+  const plotH = H - PAD.t - PAD.b;
+  const slot = plotW / groups.length;
+  const n = cols.length;
+  const gap = n > 1 ? 3 : 0;
+  const barW = Math.min(n > 1 ? 40 : 64, (slot * 0.74 - gap * (n - 1)) / n);
+  const groupW = barW * n + gap * (n - 1);
+  const yAt = (v: number) => PAD.t + (1 - v / yMax) * plotH;
   const baseline = yAt(0);
-  const band = (w - PAD.l - PAD.r) / series.length;
-
-  const linePath = (key: "avgLPA" | "maxLPA") =>
-    series
-      .map((d, i) => `${i === 0 ? "M" : "L"} ${xAt(i)} ${yAt(d[key])}`)
-      .join(" ");
-
-  const maxPath = linePath("maxLPA");
-  const avgPath = linePath("avgLPA");
-  const areaPath = `${maxPath} L ${xAt(series.length - 1)} ${baseline} L ${xAt(0)} ${baseline} Z`;
-
-  const yearLabel = (y: string) =>
-    narrow ? y.replace(/^20/, "’").replace("–20", "–") : y;
 
   return (
     <div ref={boxRef} className="w-full">
@@ -117,29 +116,27 @@ function PackageTrendChart({
         viewBox={`0 0 ${w} ${H}`}
         className="block max-w-full"
         role="img"
-        aria-label={`Highest and average package by season: ${series
-          .map((d) => `${d.year} highest ₹${d.maxLPA} LPA, average ₹${d.avgLPA} LPA`)
-          .join("; ")}.`}
+        aria-label={ariaLabel}
       >
         {/* y unit */}
-        <text x={PAD.l - 8} y={14} textAnchor="end" fontSize={12} fill={MUTED}>
-          ₹ LPA
+        <text x={0} y={13} fontSize={12} fill={MUTED}>
+          {unit}
         </text>
 
         {/* y gridlines */}
-        {Y_TICKS.map((g) => (
+        {yTicks.map((g) => (
           <g key={g}>
             <line
               x1={PAD.l}
               x2={w - PAD.r}
-              y1={yAt(g)}
-              y2={yAt(g)}
+              y1={r2(yAt(g))}
+              y2={r2(yAt(g))}
               stroke={g === 0 ? "#c9c3b8" : "#ece7de"}
               strokeWidth={1}
             />
             <text
-              x={PAD.l - 8}
-              y={yAt(g) + 4}
+              x={PAD.l - 7}
+              y={r2(yAt(g) + 4)}
               textAnchor="end"
               fontSize={12}
               fill={MUTED}
@@ -150,116 +147,99 @@ function PackageTrendChart({
           </g>
         ))}
 
-        {/* active / hover guide */}
-        <line
-          x1={xAt(tip)}
-          x2={xAt(tip)}
-          y1={PAD.t - 8}
-          y2={baseline}
-          stroke="#cfc9be"
-          strokeWidth={1}
-        />
-
-        {/* area wash under the highest package */}
-        <motion.path
-          d={areaPath}
-          fill={BLUE}
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 0.08 } : { opacity: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        />
-
-        <motion.path
-          d={maxPath}
-          fill="none"
-          stroke={BLUE}
-          strokeWidth={2.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: reduced ? 1 : 0 }}
-          animate={inView ? { pathLength: 1 } : {}}
-          transition={{ duration: 1.1, ease: "easeInOut" }}
-        />
-        <motion.path
-          d={avgPath}
-          fill="none"
-          stroke={GREEN}
-          strokeWidth={2.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: reduced ? 1 : 0 }}
-          animate={inView ? { pathLength: 1 } : {}}
-          transition={{ duration: 1.1, delay: 0.2, ease: "easeInOut" }}
-        />
-
-        {series.map((d, i) => {
-          const on = tip === i;
+        {groups.map((g, gi) => {
+          const cx = PAD.l + slot * gi + slot / 2;
+          const x0 = cx - groupW / 2;
+          const on = active === gi;
           return (
-            <g key={d.year}>
-              {/* highest: marker + value above */}
-              <circle
-                cx={xAt(i)}
-                cy={yAt(d.maxLPA)}
-                r={on ? 6.5 : 5}
-                fill={BLUE}
-                stroke="#fff"
-                strokeWidth={2}
-              />
-              <text
-                x={xAt(i)}
-                y={yAt(d.maxLPA) - 13}
-                textAnchor="middle"
-                fontSize={narrow ? 12 : 13}
-                fontWeight={on ? 700 : 600}
-                fill={INK}
-              >
-                {d.maxLPA}
-              </text>
+            <g key={g.label}>
+              {/* selected season: a light band behind its columns */}
+              {on && (
+                <rect
+                  x={r2(cx - slot / 2 + 4)}
+                  y={PAD.t - 26}
+                  width={r2(slot - 8)}
+                  height={r2(baseline - PAD.t + 26)}
+                  rx={6}
+                  fill="#f4f0e8"
+                />
+              )}
 
-              {/* average: marker + value below */}
-              <circle
-                cx={xAt(i)}
-                cy={yAt(d.avgLPA)}
-                r={on ? 6.5 : 5}
-                fill={GREEN}
-                stroke="#fff"
-                strokeWidth={2}
-              />
-              <text
-                x={xAt(i)}
-                y={yAt(d.avgLPA) + 22}
-                textAnchor="middle"
-                fontSize={narrow ? 12 : 13}
-                fontWeight={on ? 700 : 600}
-                fill={INK}
-              >
-                {d.avgLPA}
-              </text>
+              {g.values.map((v, si) => {
+                const x = x0 + si * (barW + gap);
+                const top = yAt(v);
+                return (
+                  <g key={cols[si].label}>
+                    <motion.path
+                      d={colPath(x, top, barW, baseline - top)}
+                      fill={cols[si].color}
+                      // grow up from the baseline (motion's own origin
+                      // prop; a CSS transform-origin is overwritten)
+                      style={{ originY: 1 }}
+                      initial={reduced ? false : { scaleY: 0 }}
+                      animate={inView || reduced ? { scaleY: 1 } : undefined}
+                      transition={{
+                        duration: 0.7,
+                        delay: gi * 0.08 + si * 0.05,
+                        ease: [0.21, 0.65, 0.32, 0.95],
+                      }}
+                    >
+                      <title>{`${g.label} · ${cols[si].label}: ${fmt(v)}`}</title>
+                    </motion.path>
+                    <motion.text
+                      x={r2(x + barW / 2)}
+                      y={r2(top - 7)}
+                      textAnchor="middle"
+                      fontSize={fs}
+                      fontWeight={on ? 700 : 600}
+                      fill={INK}
+                      initial={reduced ? false : { opacity: 0 }}
+                      animate={inView || reduced ? { opacity: 1 } : undefined}
+                      transition={{ duration: 0.3, delay: 0.5 + gi * 0.08 }}
+                    >
+                      {fmt(v)}
+                    </motion.text>
+                  </g>
+                );
+              })}
 
-              {/* x label */}
+              {/* x labels */}
               <text
-                x={xAt(i)}
-                y={H - 14}
+                x={r2(cx)}
+                y={r2(baseline + 20)}
                 textAnchor="middle"
-                fontSize={narrow ? 12 : 13}
-                fontWeight={active === i ? 700 : 400}
-                fill={active === i ? INK : MUTED}
+                fontSize={fs}
+                fontWeight={on ? 700 : 500}
+                fill={on || active === undefined ? INK : MUTED}
               >
-                {yearLabel(d.year)}
+                {g.label}
               </text>
+              {g.sub && (
+                <text
+                  x={r2(cx)}
+                  y={r2(baseline + 38)}
+                  textAnchor="middle"
+                  fontSize={12}
+                  fill={MUTED}
+                >
+                  {g.sub}
+                </text>
+              )}
 
-              {/* hit area: the whole column for this season */}
-              <rect
-                x={PAD.l + i * band}
-                y={0}
-                width={band}
-                height={H}
-                fill="transparent"
-                className="cursor-pointer"
-                onMouseEnter={() => onHover(i)}
-                onMouseLeave={() => onHover(null)}
-                onClick={() => onSelect(i)}
-              />
+              {/* hit area: the whole column slot */}
+              {onSelect && (
+                <rect
+                  x={r2(PAD.l + slot * gi)}
+                  y={0}
+                  width={r2(slot)}
+                  height={H}
+                  fill="transparent"
+                  className="cursor-pointer"
+                  onMouseEnter={() => onHover?.(gi)}
+                  onMouseLeave={() => onHover?.(null)}
+                  onClick={() => onSelect(gi)}
+                />
+              )}
             </g>
           );
         })}
@@ -268,95 +248,17 @@ function PackageTrendChart({
   );
 }
 
-/* ── Stacked outcome bar for one batch ───────────────────── */
-function OutcomeBar({ b, delay }: { b: (typeof batches)[number]; delay: number }) {
-  const reduced = useReducedMotion();
-  // Observe the (unclipped) row, not the bar: a target hidden by its own
-  // clip-path is never reported as intersecting, so it would stay hidden.
-  const rowRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(rowRef, { once: true, margin: "-40px" });
-  const parts = OUTCOME_KEYS.map((k) => ({ ...k, value: b[k.key] })).filter(
-    (p) => p.value > 0,
-  );
-
-  return (
-    <div ref={rowRef}>
-      <div className="mb-2 flex items-baseline justify-between gap-3">
-        <p className="text-base font-semibold text-primary">
-          {b.batch} batch
-          <span className="block text-sm font-normal text-text-muted sm:ml-2 sm:inline">
-            {b.finalYear} final-year students
-          </span>
-        </p>
-        <p className="text-2xl font-bold text-primary whitespace-nowrap">
-          {b.index.toFixed(2)}%
-        </p>
-      </div>
-
-      <motion.div
-        className="flex h-8 w-full gap-[2px]"
-        role="img"
-        aria-label={`${b.batch} batch: ${parts
-          .map((p) => `${p.value} ${p.label.toLowerCase()}`)
-          .join(", ")} out of ${b.finalYear}; placement index ${b.index}%.`}
-        initial={reduced ? false : { clipPath: "inset(0 100% 0 0)" }}
-        animate={
-          inView || reduced ? { clipPath: "inset(0 0% 0 0)" } : undefined
-        }
-        transition={{ duration: 0.8, delay, ease: [0.21, 0.65, 0.32, 0.95] }}
-      >
-        {parts.map((p) => {
-          const share = p.value / b.finalYear;
-          return (
-            <div
-              key={p.key}
-              title={`${p.label}: ${p.value} of ${b.finalYear}`}
-              className="flex h-full min-w-[4px] items-center rounded"
-              style={{ flex: `${p.value} 1 0`, backgroundColor: p.color }}
-            >
-              {/* Inline count only where it fits; the line below lists all. */}
-              {share >= 0.12 && (
-                <span
-                  className="pl-2.5 text-sm font-semibold"
-                  style={{ color: p.text }}
-                >
-                  {p.value}
-                </span>
-              )}
-            </div>
-          );
-        })}
-      </motion.div>
-
-      <p className="mt-2 text-sm text-text-muted">
-        <span className="font-semibold text-gray-800">{b.placed}</span> placed ·{" "}
-        <span className="font-semibold text-gray-800">{b.higherStudies}</span>{" "}
-        higher studies ·{" "}
-        <span className="font-semibold text-gray-800">{b.entrepreneurs}</span>{" "}
-        entrepreneurship
-        {b.others > 0 && (
-          <>
-            {" "}
-            · <span className="font-semibold text-gray-800">{b.others}</span>{" "}
-            others
-          </>
-        )}
-      </p>
-    </div>
-  );
-}
-
 function Legend({
   items,
 }: {
-  items: { label: string; color: string; line?: boolean }[];
+  items: { label: string; color: string }[];
 }) {
   return (
     <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700">
       {items.map((it) => (
         <span key={it.label} className="flex items-center gap-2">
           <span
-            className={`inline-block ${it.line ? "h-[3px] w-5 rounded-full" : "h-3 w-3 rounded-sm"}`}
+            className="inline-block h-3 w-3 rounded-sm"
             style={{ backgroundColor: it.color }}
           />
           {it.label}
@@ -365,6 +267,17 @@ function Legend({
     </div>
   );
 }
+
+const OUTCOME_SERIES: ColSeries[] = [
+  { label: "Placed", color: GREEN },
+  { label: "Higher studies", color: BLUE },
+  { label: "Entrepreneurship", color: AMBER },
+];
+
+const PACKAGE_SERIES: ColSeries[] = [
+  { label: "Highest package", color: BLUE },
+  { label: "Average package", color: GREEN },
+];
 
 export default function PlacementStory() {
   const reduced = useReducedMotion();
@@ -434,25 +347,60 @@ export default function PlacementStory() {
           for higher studies, or started a venture.
         </p>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-4xl font-bold text-primary leading-none">
-                {avgIndex.toFixed(2)}%
-              </p>
-              <p className="mt-1.5 text-sm text-text-muted">
-                Average placement index, last three batches
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
+            <div className="mb-3 flex items-baseline justify-between gap-3">
+              <h3 className="text-lg font-bold text-primary">
+                Placement index
+              </h3>
+              <p className="text-sm text-text-muted whitespace-nowrap">
+                Average{" "}
+                <span className="text-base font-bold text-primary">
+                  {avgIndex.toFixed(2)}%
+                </span>
               </p>
             </div>
-            <Legend
-              items={OUTCOME_KEYS.map((k) => ({ label: k.label, color: k.color }))}
+            <ColumnChart
+              groups={batches.map((b) => ({
+                label: b.batch,
+                sub: `${b.finalYear} students`,
+                values: [b.index],
+              }))}
+              series={[{ label: "Placement index", color: GREEN }]}
+              yMax={100}
+              yTicks={[0, 25, 50, 75, 100]}
+              unit="%"
+              fmt={(v) => `${v.toFixed(2)}%`}
+              ariaLabel={`Placement index by batch: ${batches
+                .map((b) => `${b.batch} ${b.index}%`)
+                .join(", ")}; average ${avgIndex}%.`}
             />
           </div>
 
-          <div className="space-y-6">
-            {batches.map((b, i) => (
-              <OutcomeBar key={b.batch} b={b} delay={i * 0.12} />
-            ))}
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
+            <h3 className="mb-2 text-lg font-bold text-primary">
+              Students by outcome
+            </h3>
+            <div className="mb-3">
+              <Legend items={OUTCOME_SERIES} />
+            </div>
+            <ColumnChart
+              groups={batches.map((b) => ({
+                label: b.batch,
+                sub: `${b.finalYear} students`,
+                values: [b.placed, b.higherStudies, b.entrepreneurs],
+              }))}
+              series={OUTCOME_SERIES}
+              yMax={60}
+              yTicks={[0, 20, 40, 60]}
+              unit="Students"
+              ariaLabel={`Students by outcome: ${batches
+                .map(
+                  (b) =>
+                    `${b.batch}: ${b.placed} placed, ${b.higherStudies} higher studies, ${b.entrepreneurs} entrepreneurship, of ${b.finalYear}`,
+                )
+                .join("; ")}.`}
+            />
           </div>
         </div>
         <p className="mt-2 text-xs text-text-muted">
@@ -462,7 +410,7 @@ export default function PlacementStory() {
         </p>
       </section>
 
-      {/* ── C. Package trend line chart ───────────────────── */}
+      {/* ── C. Package trends ─────────────────────────────── */}
       <section>
         <h2 className="text-2xl font-bold text-primary mb-1">Package Trends</h2>
         <p className="text-text-muted mb-6">
@@ -470,18 +418,26 @@ export default function PlacementStory() {
           seasons. Click a season to open it in the Year Explorer below.
         </p>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-3 sm:p-5">
-          <div className="mb-2 px-1">
-            <Legend
-              items={[
-                { label: "Highest package", color: BLUE, line: true },
-                { label: "Average package", color: GREEN, line: true },
-              ]}
-            />
+        <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
+          <div className="mb-3">
+            <Legend items={PACKAGE_SERIES} />
           </div>
-          <PackageTrendChart
-            tip={tip}
-            active={active}
+          <ColumnChart
+            groups={series.map((d) => ({
+              label: d.year,
+              values: [d.maxLPA, d.avgLPA],
+            }))}
+            series={PACKAGE_SERIES}
+            yMax={25}
+            yTicks={[0, 5, 10, 15, 20, 25]}
+            unit="₹ LPA"
+            ariaLabel={`Highest and average package by season: ${series
+              .map(
+                (d) =>
+                  `${d.year} highest ₹${d.maxLPA} LPA, average ₹${d.avgLPA} LPA`,
+              )
+              .join("; ")}.`}
+            active={tip}
             onHover={setHover}
             onSelect={setActive}
           />
@@ -599,7 +555,7 @@ export default function PlacementStory() {
                 </motion.p>
                 <p className="mt-1 flex items-center gap-2 text-sm text-text-muted">
                   <span
-                    className="inline-block h-[3px] w-4 rounded-full"
+                    className="inline-block h-3 w-3 rounded-sm"
                     style={{ backgroundColor: m.color }}
                   />
                   {m.label} (LPA)

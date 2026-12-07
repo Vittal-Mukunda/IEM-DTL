@@ -27,7 +27,6 @@
   --chart-blue: #2d5da1;      /* highest package, higher studies, offers */
   --chart-blue-soft: #7fa3d6; /* companies (funnel context stage) */
   --chart-amber: #c27c00;     /* entrepreneurship                 */
-  --chart-rest: #e5e0d8;      /* remainder of a whole             */
 
   /* Wobbly border-radius presets — irregular organic ellipses */
   --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
@@ -54,7 +53,6 @@
   --color-chart-blue: var(--chart-blue);
   --color-chart-blue-soft: var(--chart-blue-soft);
   --color-chart-amber: var(--chart-amber);
-  --color-chart-rest: var(--chart-rest);
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
   --font-mono: var(--font-code);
