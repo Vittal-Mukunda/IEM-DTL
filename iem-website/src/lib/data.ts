@@ -347,6 +347,25 @@ export const placementData = [
   },
 ];
 
+// Outcomes of the last three graduating batches (department Table 4.6.1:
+// placement, higher studies and entrepreneurship). `finalYear` = FS, the
+// number of final-year students. Placement index P = (placed + higher
+// studies + entrepreneurs) / FS × 100; the department averages the three
+// rounded P values (88.55).
+export interface BatchOutcome {
+  batch: string;
+  finalYear: number;
+  placed: number;
+  higherStudies: number;
+  entrepreneurs: number;
+}
+
+export const batchOutcomes: BatchOutcome[] = [
+  { batch: "2020–24", finalYear: 65, placed: 53, higherStudies: 2, entrepreneurs: 2 },
+  { batch: "2021–25", finalYear: 64, placed: 46, higherStudies: 1, entrepreneurs: 6 },
+  { batch: "2022–26", finalYear: 62, placed: 51, higherStudies: 2, entrepreneurs: 6 },
+];
+
 export interface RecruiterOffer {
   company: string;
   /** Annual CTC as recorded in the placement sheet, e.g. "₹22.5 LPA".

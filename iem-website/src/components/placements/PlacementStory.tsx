@@ -1,35 +1,369 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import Counter from "@/components/cinematic/Counter";
 import TiltCard from "@/components/cinematic/TiltCard";
-import { placementData, recruiterOffers, otherRecruiters } from "@/lib/data";
+import {
+  placementData,
+  batchOutcomes,
+  recruiterOffers,
+  otherRecruiters,
+} from "@/lib/data";
 
 /* Chronological (oldest -> newest) for the trend story. */
 const series = [...placementData].sort((a, b) =>
   a.year.localeCompare(b.year),
 );
 
-/* ── chart geometry ───────────────────────────────────────── */
-const CW = 720;
-const CH = 300;
-const PAD = { l: 44, r: 20, t: 20, b: 38 };
-const innerW = CW - PAD.l - PAD.r;
-const innerH = CH - PAD.t - PAD.b;
-const Y_MAX = 24;
+/* Chart colours (defined in globals.css). No red: on a chart it reads as
+   "bad". Green / blue / amber stay distinct for colour-blind readers. */
+const GREEN = "var(--chart-green)";
+const BLUE = "var(--chart-blue)";
+const BLUE_SOFT = "var(--chart-blue-soft)";
+const AMBER = "var(--chart-amber)";
+const REST = "var(--chart-rest)";
+const INK = "var(--primary)";
+const MUTED = "var(--text-muted)";
 
-// Round to keep SSR/client SVG coordinate strings identical (no hydration drift).
 const r2 = (n: number) => Math.round(n * 100) / 100;
-const xAt = (i: number) =>
-  r2(PAD.l + (series.length === 1 ? 0 : (i / (series.length - 1)) * innerW));
-const yAt = (v: number) => r2(PAD.t + (1 - v / Y_MAX) * innerH);
-const baseline = yAt(0);
 
-function linePath(key: "avgLPA" | "maxLPA") {
-  return series
-    .map((d, i) => `${i === 0 ? "M" : "L"} ${xAt(i)} ${yAt(d[key])}`)
-    .join(" ");
+/* ── Placement index per batch ───────────────────────────── */
+const batches = batchOutcomes.map((b) => {
+  const counted = b.placed + b.higherStudies + b.entrepreneurs;
+  return {
+    ...b,
+    others: Math.max(0, b.finalYear - counted),
+    index: r2((counted / b.finalYear) * 100),
+  };
+});
+// Average of the rounded per-batch values, as the department reports it.
+const avgIndex = r2(
+  batches.reduce((s, b) => s + b.index, 0) / batches.length,
+);
+
+const OUTCOME_KEYS = [
+  { key: "placed", label: "Placed", color: GREEN, text: "#fff" },
+  { key: "higherStudies", label: "Higher studies", color: BLUE, text: "#fff" },
+  { key: "entrepreneurs", label: "Entrepreneurship", color: AMBER, text: "#fff" },
+  { key: "others", label: "Others", color: REST, text: INK },
+] as const;
+
+/* ── Package trend chart geometry (drawn at real pixel size) ── */
+const Y_MAX = 25;
+const Y_TICKS = [0, 5, 10, 15, 20, 25];
+const PAD = { l: 44, r: 16, t: 34, b: 40 };
+const INSET = 30; // keeps the first/last points clear of the axes
+
+function PackageTrendChart({
+  tip,
+  active,
+  onHover,
+  onSelect,
+}: {
+  tip: number;
+  active: number;
+  onHover: (i: number | null) => void;
+  onSelect: (i: number) => void;
+}) {
+  const reduced = useReducedMotion();
+  const boxRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(boxRef, { once: true, margin: "-60px" });
+  // Server and first client render use 720; the observer then sets the
+  // real width so text is drawn 1:1 instead of being scaled down.
+  const [w, setW] = useState(720);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => {
+      setW(Math.max(280, Math.round(entry.contentRect.width)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const narrow = w < 480;
+  const H = narrow ? 280 : 320;
+  const innerW = w - PAD.l - PAD.r - INSET * 2;
+  const innerH = H - PAD.t - PAD.b;
+  const xAt = (i: number) =>
+    r2(
+      PAD.l +
+        INSET +
+        (series.length === 1 ? innerW / 2 : (i / (series.length - 1)) * innerW),
+    );
+  const yAt = (v: number) => r2(PAD.t + (1 - v / Y_MAX) * innerH);
+  const baseline = yAt(0);
+  const band = (w - PAD.l - PAD.r) / series.length;
+
+  const linePath = (key: "avgLPA" | "maxLPA") =>
+    series
+      .map((d, i) => `${i === 0 ? "M" : "L"} ${xAt(i)} ${yAt(d[key])}`)
+      .join(" ");
+
+  const maxPath = linePath("maxLPA");
+  const avgPath = linePath("avgLPA");
+  const areaPath = `${maxPath} L ${xAt(series.length - 1)} ${baseline} L ${xAt(0)} ${baseline} Z`;
+
+  const yearLabel = (y: string) =>
+    narrow ? y.replace(/^20/, "’").replace("–20", "–") : y;
+
+  return (
+    <div ref={boxRef} className="w-full">
+      <svg
+        width={w}
+        height={H}
+        viewBox={`0 0 ${w} ${H}`}
+        className="block max-w-full"
+        role="img"
+        aria-label={`Highest and average package by season: ${series
+          .map((d) => `${d.year} highest ₹${d.maxLPA} LPA, average ₹${d.avgLPA} LPA`)
+          .join("; ")}.`}
+      >
+        {/* y unit */}
+        <text x={PAD.l - 8} y={14} textAnchor="end" fontSize={12} fill={MUTED}>
+          ₹ LPA
+        </text>
+
+        {/* y gridlines */}
+        {Y_TICKS.map((g) => (
+          <g key={g}>
+            <line
+              x1={PAD.l}
+              x2={w - PAD.r}
+              y1={yAt(g)}
+              y2={yAt(g)}
+              stroke={g === 0 ? "#c9c3b8" : "#ece7de"}
+              strokeWidth={1}
+            />
+            <text
+              x={PAD.l - 8}
+              y={yAt(g) + 4}
+              textAnchor="end"
+              fontSize={12}
+              fill={MUTED}
+              style={{ fontVariantNumeric: "tabular-nums" }}
+            >
+              {g}
+            </text>
+          </g>
+        ))}
+
+        {/* active / hover guide */}
+        <line
+          x1={xAt(tip)}
+          x2={xAt(tip)}
+          y1={PAD.t - 8}
+          y2={baseline}
+          stroke="#cfc9be"
+          strokeWidth={1}
+        />
+
+        {/* area wash under the highest package */}
+        <motion.path
+          d={areaPath}
+          fill={BLUE}
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 0.08 } : { opacity: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+        />
+
+        <motion.path
+          d={maxPath}
+          fill="none"
+          stroke={BLUE}
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: reduced ? 1 : 0 }}
+          animate={inView ? { pathLength: 1 } : {}}
+          transition={{ duration: 1.1, ease: "easeInOut" }}
+        />
+        <motion.path
+          d={avgPath}
+          fill="none"
+          stroke={GREEN}
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: reduced ? 1 : 0 }}
+          animate={inView ? { pathLength: 1 } : {}}
+          transition={{ duration: 1.1, delay: 0.2, ease: "easeInOut" }}
+        />
+
+        {series.map((d, i) => {
+          const on = tip === i;
+          return (
+            <g key={d.year}>
+              {/* highest: marker + value above */}
+              <circle
+                cx={xAt(i)}
+                cy={yAt(d.maxLPA)}
+                r={on ? 6.5 : 5}
+                fill={BLUE}
+                stroke="#fff"
+                strokeWidth={2}
+              />
+              <text
+                x={xAt(i)}
+                y={yAt(d.maxLPA) - 13}
+                textAnchor="middle"
+                fontSize={narrow ? 12 : 13}
+                fontWeight={on ? 700 : 600}
+                fill={INK}
+              >
+                {d.maxLPA}
+              </text>
+
+              {/* average: marker + value below */}
+              <circle
+                cx={xAt(i)}
+                cy={yAt(d.avgLPA)}
+                r={on ? 6.5 : 5}
+                fill={GREEN}
+                stroke="#fff"
+                strokeWidth={2}
+              />
+              <text
+                x={xAt(i)}
+                y={yAt(d.avgLPA) + 22}
+                textAnchor="middle"
+                fontSize={narrow ? 12 : 13}
+                fontWeight={on ? 700 : 600}
+                fill={INK}
+              >
+                {d.avgLPA}
+              </text>
+
+              {/* x label */}
+              <text
+                x={xAt(i)}
+                y={H - 14}
+                textAnchor="middle"
+                fontSize={narrow ? 12 : 13}
+                fontWeight={active === i ? 700 : 400}
+                fill={active === i ? INK : MUTED}
+              >
+                {yearLabel(d.year)}
+              </text>
+
+              {/* hit area: the whole column for this season */}
+              <rect
+                x={PAD.l + i * band}
+                y={0}
+                width={band}
+                height={H}
+                fill="transparent"
+                className="cursor-pointer"
+                onMouseEnter={() => onHover(i)}
+                onMouseLeave={() => onHover(null)}
+                onClick={() => onSelect(i)}
+              />
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/* ── Stacked outcome bar for one batch ───────────────────── */
+function OutcomeBar({ b, delay }: { b: (typeof batches)[number]; delay: number }) {
+  const reduced = useReducedMotion();
+  // Observe the (unclipped) row, not the bar: a target hidden by its own
+  // clip-path is never reported as intersecting, so it would stay hidden.
+  const rowRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rowRef, { once: true, margin: "-40px" });
+  const parts = OUTCOME_KEYS.map((k) => ({ ...k, value: b[k.key] })).filter(
+    (p) => p.value > 0,
+  );
+
+  return (
+    <div ref={rowRef}>
+      <div className="mb-2 flex items-baseline justify-between gap-3">
+        <p className="text-base font-semibold text-primary">
+          {b.batch} batch
+          <span className="block text-sm font-normal text-text-muted sm:ml-2 sm:inline">
+            {b.finalYear} final-year students
+          </span>
+        </p>
+        <p className="text-2xl font-bold text-primary whitespace-nowrap">
+          {b.index.toFixed(2)}%
+        </p>
+      </div>
+
+      <motion.div
+        className="flex h-8 w-full gap-[2px]"
+        role="img"
+        aria-label={`${b.batch} batch: ${parts
+          .map((p) => `${p.value} ${p.label.toLowerCase()}`)
+          .join(", ")} out of ${b.finalYear}; placement index ${b.index}%.`}
+        initial={reduced ? false : { clipPath: "inset(0 100% 0 0)" }}
+        animate={
+          inView || reduced ? { clipPath: "inset(0 0% 0 0)" } : undefined
+        }
+        transition={{ duration: 0.8, delay, ease: [0.21, 0.65, 0.32, 0.95] }}
+      >
+        {parts.map((p) => {
+          const share = p.value / b.finalYear;
+          return (
+            <div
+              key={p.key}
+              title={`${p.label}: ${p.value} of ${b.finalYear}`}
+              className="flex h-full min-w-[4px] items-center rounded"
+              style={{ flex: `${p.value} 1 0`, backgroundColor: p.color }}
+            >
+              {/* Inline count only where it fits; the line below lists all. */}
+              {share >= 0.12 && (
+                <span
+                  className="pl-2.5 text-sm font-semibold"
+                  style={{ color: p.text }}
+                >
+                  {p.value}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </motion.div>
+
+      <p className="mt-2 text-sm text-text-muted">
+        <span className="font-semibold text-gray-800">{b.placed}</span> placed ·{" "}
+        <span className="font-semibold text-gray-800">{b.higherStudies}</span>{" "}
+        higher studies ·{" "}
+        <span className="font-semibold text-gray-800">{b.entrepreneurs}</span>{" "}
+        entrepreneurship
+        {b.others > 0 && (
+          <>
+            {" "}
+            · <span className="font-semibold text-gray-800">{b.others}</span>{" "}
+            others
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+function Legend({
+  items,
+}: {
+  items: { label: string; color: string; line?: boolean }[];
+}) {
+  return (
+    <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700">
+      {items.map((it) => (
+        <span key={it.label} className="flex items-center gap-2">
+          <span
+            className={`inline-block ${it.line ? "h-[3px] w-5 rounded-full" : "h-3 w-3 rounded-sm"}`}
+            style={{ backgroundColor: it.color }}
+          />
+          {it.label}
+        </span>
+      ))}
+    </div>
+  );
 }
 
 export default function PlacementStory() {
@@ -37,29 +371,18 @@ export default function PlacementStory() {
   // default to the latest year
   const [active, setActive] = useState(series.length - 1);
   const [hover, setHover] = useState<number | null>(null);
-  const chartRef = useRef<HTMLDivElement>(null);
-  const chartInView = useInView(chartRef, { once: true, margin: "-60px" });
 
   const tip = hover ?? active;
   const row = series[active];
 
-  // Tooltip anchor as a % of the chart box. Near the top of the chart there
-  // is no headroom, so the tooltip flips below the point instead of poking
-  // out of the card.
-  const tipTopPct = (yAt(series[tip].maxLPA) / CH) * 100;
-  const tipBelow = tipTopPct < 30;
-
-  const areaPath = useMemo(
-    () =>
-      `${linePath("maxLPA")} L ${xAt(series.length - 1)} ${baseline} L ${xAt(0)} ${baseline} Z`,
-    [],
+  const funnel = useMemo(
+    () => [
+      { label: "Companies on campus", value: row.companies, color: BLUE_SOFT },
+      { label: "Offers made", value: row.offers, color: BLUE },
+      { label: "Students selected", value: row.selected, color: GREEN },
+    ],
+    [row],
   );
-
-  const funnel = [
-    { label: "Companies", value: row.companies, color: "var(--primary-light)" },
-    { label: "Offers", value: row.offers, color: "var(--accent)" },
-    { label: "Selected", value: row.selected, color: "var(--primary)" },
-  ];
   const funnelMax = Math.max(...funnel.map((f) => f.value));
 
   return (
@@ -83,7 +406,7 @@ export default function PlacementStory() {
               <TiltCard
                 className={`rounded-xl p-5 text-center border ${
                   s.hot
-                    ? "bg-accent/10 border-accent/20"
+                    ? "bg-chart-green/10 border-chart-green/25"
                     : "bg-primary/5 border-primary/10"
                 }`}
               >
@@ -101,180 +424,75 @@ export default function PlacementStory() {
         </div>
       </section>
 
-      {/* ── B. Package trend line chart ───────────────────── */}
-      <section ref={chartRef}>
-        <h2 className="text-2xl font-bold text-primary mb-1">Package Trends</h2>
+      {/* ── B. Placement index by graduating batch ────────── */}
+      <section>
+        <h2 className="text-2xl font-bold text-primary mb-1">
+          Placement Index by Batch
+        </h2>
         <p className="text-text-muted mb-6">
-          Average and highest package over four placement seasons. Hover a point
-          — or use the year buttons below — to explore that season.
+          What each graduating batch went on to do: placed in a job, admitted
+          for higher studies, or started a venture.
         </p>
 
-        <div className="relative rounded-2xl border border-gray-200 bg-white p-3 sm:p-5">
-          <div className="relative w-full" style={{ aspectRatio: `${CW} / ${CH}` }}>
-           <div className="absolute inset-0">
-            <svg
-              viewBox={`0 0 ${CW} ${CH}`}
-              className="absolute inset-0 h-full w-full"
-              preserveAspectRatio="xMidYMid meet"
-              aria-hidden="true"
-              focusable="false"
-            >
-              {/* y gridlines */}
-              {[0, 6, 12, 18, 24].map((g) => (
-                <g key={g}>
-                  <line
-                    x1={PAD.l}
-                    x2={CW - PAD.r}
-                    y1={yAt(g)}
-                    y2={yAt(g)}
-                    stroke="currentColor"
-                    className="text-gray-200"
-                    strokeWidth={1}
-                  />
-                  <text
-                    x={PAD.l - 8}
-                    y={yAt(g) + 4}
-                    textAnchor="end"
-                    className="fill-text-muted text-[11px]"
-                  >
-                    {g}
-                  </text>
-                </g>
-              ))}
-
-              {/* area under max */}
-              <motion.path
-                d={areaPath}
-                fill="var(--primary-light)"
-                initial={{ opacity: 0 }}
-                animate={chartInView ? { opacity: 0.08 } : { opacity: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-              />
-
-              {/* max line */}
-              <motion.path
-                d={linePath("maxLPA")}
-                fill="none"
-                stroke="var(--primary-light)"
-                strokeWidth={3}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: reduced ? 1 : 0 }}
-                animate={chartInView ? { pathLength: 1 } : {}}
-                transition={{ duration: 1.1, ease: "easeInOut" }}
-              />
-              {/* avg line */}
-              <motion.path
-                d={linePath("avgLPA")}
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth={3}
-                strokeDasharray="1 0"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: reduced ? 1 : 0 }}
-                animate={chartInView ? { pathLength: 1 } : {}}
-                transition={{ duration: 1.1, delay: 0.2, ease: "easeInOut" }}
-              />
-
-              {/* active guide */}
-              <line
-                x1={xAt(tip)}
-                x2={xAt(tip)}
-                y1={PAD.t}
-                y2={baseline}
-                stroke="currentColor"
-                className="text-gray-300"
-                strokeWidth={1}
-                strokeDasharray="4 4"
-              />
-
-              {/* interactive points */}
-              {series.map((d, i) => (
-                <g key={d.year}>
-                  {/* max point */}
-                  <circle
-                    cx={xAt(i)}
-                    cy={yAt(d.maxLPA)}
-                    r={tip === i ? 7 : 5}
-                    fill="var(--primary-light)"
-                    stroke="#fff"
-                    strokeWidth={2}
-                    className="transition-all"
-                  />
-                  {/* avg point */}
-                  <circle
-                    cx={xAt(i)}
-                    cy={yAt(d.avgLPA)}
-                    r={tip === i ? 7 : 5}
-                    fill="var(--accent)"
-                    stroke="#fff"
-                    strokeWidth={2}
-                    className="transition-all"
-                  />
-                  {/* hit area */}
-                  <rect
-                    x={xAt(i) - innerW / (series.length * 2)}
-                    y={PAD.t}
-                    width={innerW / series.length}
-                    height={innerH}
-                    fill="transparent"
-                    className="cursor-pointer"
-                    onMouseEnter={() => setHover(i)}
-                    onMouseLeave={() => setHover(null)}
-                    onClick={() => setActive(i)}
-                  />
-                  {/* x label */}
-                  <text
-                    x={xAt(i)}
-                    y={CH - 12}
-                    textAnchor="middle"
-                    className={`text-[12px] ${
-                      active === i ? "fill-primary font-semibold" : "fill-text-muted"
-                    }`}
-                  >
-                    {d.year.split("–")[0]}
-                  </text>
-                </g>
-              ))}
-            </svg>
-
-            {/* floating tooltip — clamped so it never leaves the chart box */}
-            <div
-              className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs shadow-lg"
-              style={{
-                left: `clamp(64px, ${(xAt(tip) / CW) * 100}%, calc(100% - 64px))`,
-                top: `${tipBelow ? tipTopPct + 4 : tipTopPct - 3}%`,
-                transform: tipBelow
-                  ? "translate(-50%, 0)"
-                  : "translate(-50%, -100%)",
-              }}
-            >
-              <p className="font-semibold text-primary">{series[tip].year}</p>
-              <p className="text-primary-light">Max ₹{series[tip].maxLPA} LPA</p>
-              <p className="text-accent">Avg ₹{series[tip].avgLPA} LPA</p>
+        <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-4xl font-bold text-primary leading-none">
+                {avgIndex.toFixed(2)}%
+              </p>
+              <p className="mt-1.5 text-sm text-text-muted">
+                Average placement index, last three batches
+              </p>
             </div>
-           </div>
+            <Legend
+              items={OUTCOME_KEYS.map((k) => ({ label: k.label, color: k.color }))}
+            />
           </div>
 
-          <div className="mt-3 flex gap-6 text-xs text-text-muted">
-            <span className="flex items-center gap-2">
-              <span className="inline-block h-1 w-4 rounded bg-primary-light" />
-              Highest package
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="inline-block h-1 w-4 rounded bg-accent" />
-              Average package
-            </span>
+          <div className="space-y-6">
+            {batches.map((b, i) => (
+              <OutcomeBar key={b.batch} b={b} delay={i * 0.12} />
+            ))}
           </div>
+        </div>
+        <p className="mt-2 text-xs text-text-muted">
+          Placement index = (placed + higher studies + entrepreneurship) ÷
+          final-year students × 100. The average is taken over the three
+          batch values.
+        </p>
+      </section>
+
+      {/* ── C. Package trend line chart ───────────────────── */}
+      <section>
+        <h2 className="text-2xl font-bold text-primary mb-1">Package Trends</h2>
+        <p className="text-text-muted mb-6">
+          Highest and average package (₹ lakh per annum) over four placement
+          seasons. Click a season to open it in the Year Explorer below.
+        </p>
+
+        <div className="rounded-2xl border border-gray-200 bg-white p-3 sm:p-5">
+          <div className="mb-2 px-1">
+            <Legend
+              items={[
+                { label: "Highest package", color: BLUE, line: true },
+                { label: "Average package", color: GREEN, line: true },
+              ]}
+            />
+          </div>
+          <PackageTrendChart
+            tip={tip}
+            active={active}
+            onHover={setHover}
+            onSelect={setActive}
+          />
         </div>
       </section>
 
-      {/* ── C. Year explorer + conversion funnel ──────────── */}
+      {/* ── D. Year explorer + conversion funnel ──────────── */}
       <section>
         <h2 className="text-2xl font-bold text-primary mb-1">Year Explorer</h2>
         <p className="text-text-muted mb-6">
-          Pick a season to watch how recruiter drives turned into offers and
+          Pick a season to see how recruiter drives turned into offers and
           final selections.
         </p>
 
@@ -302,8 +520,9 @@ export default function PlacementStory() {
                 {d.year}
                 {d.ongoing && (
                   <span
+                    title="Drive ongoing"
                     className={`inline-block h-1.5 w-1.5 rounded-full ${
-                      active === i ? "bg-accent-light" : "bg-accent"
+                      active === i ? "bg-[#8fd4a8]" : "bg-chart-green"
                     }`}
                   />
                 )}
@@ -318,21 +537,27 @@ export default function PlacementStory() {
             <div className="space-y-5">
               {funnel.map((f, i) => (
                 <div key={f.label}>
-                  <div className="mb-1.5 flex items-baseline justify-between text-sm">
-                    <span className="font-medium text-gray-700">{f.label}</span>
+                  <div className="mb-1.5 flex items-baseline justify-between text-base">
+                    <span className="flex items-center gap-2 font-medium text-gray-700">
+                      <span
+                        className="inline-block h-3 w-3 rounded-sm"
+                        style={{ backgroundColor: f.color }}
+                      />
+                      {f.label}
+                    </span>
                     <motion.span
                       key={`${f.label}-${active}`}
                       initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="font-bold text-primary"
+                      className="text-xl font-bold text-primary"
                     >
                       {f.value}
                     </motion.span>
                   </div>
-                  <div className="h-7 w-full overflow-hidden rounded-lg bg-gray-100">
+                  <div className="h-7 w-full overflow-hidden rounded-md bg-[#f3efe7]">
                     <motion.div
-                      className="flex h-full items-center justify-end rounded-lg pr-2"
+                      className="h-full rounded-md"
                       style={{ backgroundColor: f.color }}
                       initial={false}
                       animate={{ width: `${(f.value / funnelMax) * 100}%` }}
@@ -346,7 +571,7 @@ export default function PlacementStory() {
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-xs text-text-muted">
+            <p className="mt-5 text-sm text-text-muted">
               Conversion from companies on campus to final selections for{" "}
               <span className="font-semibold text-primary">{row.year}</span>
               {row.ongoing && " (drive ongoing)"}.
@@ -356,8 +581,8 @@ export default function PlacementStory() {
           {/* package readout */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-1">
             {[
-              { label: "Average package", value: row.avgLPA, tone: "accent" },
-              { label: "Highest package", value: row.maxLPA, tone: "primary-light" },
+              { label: "Highest package", value: row.maxLPA, color: BLUE },
+              { label: "Average package", value: row.avgLPA, color: GREEN },
             ].map((m) => (
               <TiltCard
                 key={m.label}
@@ -372,14 +597,20 @@ export default function PlacementStory() {
                 >
                   ₹{m.value}
                 </motion.p>
-                <p className="mt-1 text-sm text-text-muted">{m.label} (LPA)</p>
+                <p className="mt-1 flex items-center gap-2 text-sm text-text-muted">
+                  <span
+                    className="inline-block h-[3px] w-4 rounded-full"
+                    style={{ backgroundColor: m.color }}
+                  />
+                  {m.label} (LPA)
+                </p>
               </TiltCard>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── D. Recruiters & packages ──────────────────────── */}
+      {/* ── E. Recruiters & packages ──────────────────────── */}
       <section>
         <h2 className="text-2xl font-bold text-primary mb-1">
           Recruiters &amp; Packages
@@ -409,7 +640,7 @@ export default function PlacementStory() {
                   <td className="px-4 py-3 font-medium text-gray-800">
                     {o.company}
                   </td>
-                  <td className="px-4 py-3 font-bold text-accent whitespace-nowrap">
+                  <td className="px-4 py-3 font-bold text-chart-green-ink whitespace-nowrap">
                     {o.ctc}
                   </td>
                   <td className="px-4 py-3 text-text-muted">{o.role}</td>
