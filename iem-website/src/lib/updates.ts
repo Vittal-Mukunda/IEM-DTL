@@ -55,8 +55,16 @@ const SEM3_ELECTIVE_CIE2 = "/notes/sem3/electives/cie-2.pdf";
 export const studyUpdates: StudyUpdate[] = [
   {
     date: "2026-12-11",
-    summary: "Finance course question bank (Units I–V) and CIE 3 papers from July 2023",
+    summary: "Finance Unit IV student notes, course question bank and July 2023 CIE 3 papers",
     items: [
+      {
+        sem: 5,
+        course: "Finance, Accounting & Costing",
+        title: "Unit IV student notes: Costing and Standard Costing",
+        kind: "Notes",
+        href: `${FAC}/unit-4-costing-and-standard-costing-student-notes.pdf`,
+        note: "Batch, process and standard costing with solved variance numericals",
+      },
       {
         sem: 5,
         course: "Finance, Accounting & Costing",

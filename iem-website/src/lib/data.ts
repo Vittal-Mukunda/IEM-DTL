@@ -2131,6 +2131,11 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
           size: "5.6 MB",
         },
         {
+          label: "Unit IV: Costing and Standard Costing — Student Notes",
+          file: "/notes/sem5/finance-accounting-and-costing/unit-4-costing-and-standard-costing-student-notes.pdf",
+          size: "227 KB",
+        },
+        {
           label: "Unit V: Standard Costing — Standard Costs and Variances",
           file: "/notes/sem5/finance-accounting-and-costing/unit-5-standard-costing-and-variances.pdf",
           size: "3.0 MB",
