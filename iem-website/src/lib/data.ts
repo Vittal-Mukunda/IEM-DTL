@@ -1876,7 +1876,7 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
         {
           label: "CIE 3",
           file: "/notes/sem5/question-papers/cie-3-by-subject.pdf",
-          size: "617 KB",
+          size: "757 KB",
         },
         {
           // Hidden: unlocked by clicking "Contact" in the footer.

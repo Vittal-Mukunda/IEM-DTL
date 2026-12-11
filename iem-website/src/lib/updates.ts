@@ -54,6 +54,20 @@ const SEM3_ELECTIVE_CIE2 = "/notes/sem3/electives/cie-2.pdf";
 
 export const studyUpdates: StudyUpdate[] = [
   {
+    date: "2026-12-11",
+    summary: "Finance CIE 3 papers from July 2023",
+    items: [
+      {
+        sem: 5,
+        course: "Finance, Accounting & Costing",
+        title: "CIE 3 papers, three sets (31 Jul 2023)",
+        kind: "Question paper",
+        href: "/notes/sem5/question-papers/cie-3-by-subject.pdf",
+        note: "Pages 16–20; set under the earlier scheme (18IM62)",
+      },
+    ],
+  },
+  {
     date: "2026-12-06",
     summary: "Operations Management lab record and Excel workbook",
     items: [
