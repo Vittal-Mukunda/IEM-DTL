@@ -2136,6 +2136,31 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
           size: "3.0 MB",
         },
         {
+          label: "Course Question Bank — Unit I: Accounting Concepts",
+          file: "/notes/sem5/finance-accounting-and-costing/question-bank-unit-1.pdf",
+          size: "428 KB",
+        },
+        {
+          label: "Course Question Bank — Unit II: Journal, Ledger and Trial Balance",
+          file: "/notes/sem5/finance-accounting-and-costing/question-bank-unit-2.pdf",
+          size: "876 KB",
+        },
+        {
+          label: "Course Question Bank — Unit III: Financial Statements",
+          file: "/notes/sem5/finance-accounting-and-costing/question-bank-unit-3.pdf",
+          size: "1.1 MB",
+        },
+        {
+          label: "Course Question Bank — Unit IV: Costing and Cost Sheets",
+          file: "/notes/sem5/finance-accounting-and-costing/question-bank-unit-4.pdf",
+          size: "823 KB",
+        },
+        {
+          label: "Course Question Bank — Unit V: Standard Costing and Variances",
+          file: "/notes/sem5/finance-accounting-and-costing/question-bank-unit-5.pdf",
+          size: "639 KB",
+        },
+        {
           // Hidden: unlocked by clicking "Contact" in the footer.
           label: "CIE & SEE Question Bank with Model Answers (Units I–II)",
           file: "/notes/sem5/finance-accounting-and-costing/question-bank-model-answers-units-1-2.pdf",

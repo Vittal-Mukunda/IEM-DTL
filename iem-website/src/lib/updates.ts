@@ -55,8 +55,43 @@ const SEM3_ELECTIVE_CIE2 = "/notes/sem3/electives/cie-2.pdf";
 export const studyUpdates: StudyUpdate[] = [
   {
     date: "2026-12-11",
-    summary: "Finance CIE 3 papers from July 2023",
+    summary: "Finance course question bank (Units I–V) and CIE 3 papers from July 2023",
     items: [
+      {
+        sem: 5,
+        course: "Finance, Accounting & Costing",
+        title: "Question bank, Unit I: Accounting Concepts",
+        kind: "Question bank",
+        href: `${FAC}/question-bank-unit-1.pdf`,
+      },
+      {
+        sem: 5,
+        course: "Finance, Accounting & Costing",
+        title: "Question bank, Unit II: Journal, Ledger and Trial Balance",
+        kind: "Question bank",
+        href: `${FAC}/question-bank-unit-2.pdf`,
+      },
+      {
+        sem: 5,
+        course: "Finance, Accounting & Costing",
+        title: "Question bank, Unit III: Financial Statements",
+        kind: "Question bank",
+        href: `${FAC}/question-bank-unit-3.pdf`,
+      },
+      {
+        sem: 5,
+        course: "Finance, Accounting & Costing",
+        title: "Question bank, Unit IV: Costing and Cost Sheets",
+        kind: "Question bank",
+        href: `${FAC}/question-bank-unit-4.pdf`,
+      },
+      {
+        sem: 5,
+        course: "Finance, Accounting & Costing",
+        title: "Question bank, Unit V: Standard Costing and Variances",
+        kind: "Question bank",
+        href: `${FAC}/question-bank-unit-5.pdf`,
+      },
       {
         sem: 5,
         course: "Finance, Accounting & Costing",
