@@ -54,6 +54,28 @@ const SEM3_ELECTIVE_CIE2 = "/notes/sem3/electives/cie-2.pdf";
 
 export const studyUpdates: StudyUpdate[] = [
   {
+    date: "2026-12-12",
+    summary: "Missing questions restored in two Sem 5 papers",
+    items: [
+      {
+        sem: 5,
+        course: "Finance, Accounting & Costing",
+        title: "Improvement CIE (14 Jan 2026), now complete",
+        kind: "Question paper",
+        href: "/notes/sem5/question-papers/cie-3-by-subject.pdf",
+        note: "Pages 12–13; adds the rest of Part B Q4, and Q5a and Q5b",
+      },
+      {
+        sem: 5,
+        course: "Enterprise Information Systems",
+        title: "CIE 1 (10 Nov 2025), Part A Q3 corrected",
+        kind: "Question paper",
+        href: "/notes/sem5/electives/cie-1-by-subject.pdf",
+        note: "Page 1",
+      },
+    ],
+  },
+  {
     date: "2026-12-11",
     summary: "Finance Unit IV student notes, course question bank and July 2023 CIE 3 papers",
     items: [
@@ -106,7 +128,7 @@ export const studyUpdates: StudyUpdate[] = [
         title: "CIE 3 papers, three sets (31 Jul 2023)",
         kind: "Question paper",
         href: "/notes/sem5/question-papers/cie-3-by-subject.pdf",
-        note: "Pages 16–20; set under the earlier scheme (18IM62)",
+        note: "Pages 17–21; set under the earlier scheme (18IM62)",
       },
     ],
   },
