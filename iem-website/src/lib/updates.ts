@@ -54,6 +54,55 @@ const SEM3_ELECTIVE_CIE2 = "/notes/sem3/electives/cie-2.pdf";
 
 export const studyUpdates: StudyUpdate[] = [
   {
+    date: "2026-12-15",
+    summary: "Enterprise Information Systems: Unit IV supply chain chapter and the Unit V notes",
+    items: [
+      {
+        sem: 5,
+        course: "Enterprise Information Systems",
+        title: "Unit IV: Chapter 11, EIS and Supply Chains",
+        kind: "Notes",
+        href: `${EIS}/unit-4-chapter-11-eis-and-supply-chains.pdf`,
+        note: "Covers magnitude of EIS in SCM, web-enabled EIS/ERP, EIS vs SCM and PLM (section 11.8)",
+      },
+      {
+        sem: 5,
+        course: "Enterprise Information Systems",
+        title: "Unit V: Chapter 13, Future and Contemporary Trends in EIS",
+        kind: "Notes",
+        href: `${EIS}/unit-5-chapter-13-future-and-contemporary-trends-in-eis.pdf`,
+      },
+      {
+        sem: 5,
+        course: "Enterprise Information Systems",
+        title: "Unit V: Basic Overview of Cloud-Based EIS",
+        kind: "Notes",
+        href: `${EIS}/unit-5-basic-overview-of-cloud-based-eis.pdf`,
+      },
+      {
+        sem: 5,
+        course: "Enterprise Information Systems",
+        title: "Unit V: Introduction to Cybersecurity in EIS",
+        kind: "Notes",
+        href: `${EIS}/unit-5-introduction-to-cybersecurity-in-eis.pdf`,
+      },
+      {
+        sem: 5,
+        course: "Enterprise Information Systems",
+        title: "Unit V: Trends in EIS (AI basics, IoT and IIoT, edge, low-code)",
+        kind: "Notes",
+        href: `${EIS}/unit-5-ai-basics-iot-and-emerging-trends-in-eis.pdf`,
+      },
+      {
+        sem: 5,
+        course: "Enterprise Information Systems",
+        title: "Unit V: Overview of Agile Project Management in EIS",
+        kind: "Notes",
+        href: `${EIS}/unit-5-overview-of-agile-project-management-in-eis.pdf`,
+      },
+    ],
+  },
+  {
     date: "2026-12-12",
     summary: "Missing questions restored in two Sem 5 papers",
     items: [

@@ -2208,6 +2208,36 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
           file: "/notes/sem5/enterprise-information-systems/unit-2-chapter-10-business-intelligence-systems-and-eis.pdf",
           size: "6.0 MB",
         },
+        {
+          label: "Unit IV: Chapter 11 — EIS and Supply Chains (Magnitude of EIS in SCM, Web-Enabled EIS/ERP, EIS vs SCM, PLM)",
+          file: "/notes/sem5/enterprise-information-systems/unit-4-chapter-11-eis-and-supply-chains.pdf",
+          size: "6.8 MB",
+        },
+        {
+          label: "Unit V: Chapter 13 — Future and Contemporary Trends in EIS",
+          file: "/notes/sem5/enterprise-information-systems/unit-5-chapter-13-future-and-contemporary-trends-in-eis.pdf",
+          size: "3.2 MB",
+        },
+        {
+          label: "Unit V: Basic Overview of Cloud-Based EIS",
+          file: "/notes/sem5/enterprise-information-systems/unit-5-basic-overview-of-cloud-based-eis.pdf",
+          size: "149 KB",
+        },
+        {
+          label: "Unit V: Introduction to Cybersecurity in EIS",
+          file: "/notes/sem5/enterprise-information-systems/unit-5-introduction-to-cybersecurity-in-eis.pdf",
+          size: "233 KB",
+        },
+        {
+          label: "Unit V: Trends in EIS — AI Basics, IoT & IIoT, Edge, Low-Code",
+          file: "/notes/sem5/enterprise-information-systems/unit-5-ai-basics-iot-and-emerging-trends-in-eis.pdf",
+          size: "441 KB",
+        },
+        {
+          label: "Unit V: Overview of Agile Project Management in EIS",
+          file: "/notes/sem5/enterprise-information-systems/unit-5-overview-of-agile-project-management-in-eis.pdf",
+          size: "288 KB",
+        },
       ],
     },
     {
