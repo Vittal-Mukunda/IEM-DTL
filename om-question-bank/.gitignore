@@ -1,0 +1,6 @@
+# Rebuilt by figures.py, build.py and to_pdf.ps1. The published PDFs are in
+# iem-website/public/notes/sem5/operations-management/.
+figures/
+__pycache__/
+*.docx
+*.pdf

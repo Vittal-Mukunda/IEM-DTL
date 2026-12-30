@@ -1,0 +1,394 @@
+@UNIT II | Process Strategy and Planning Capacity
+
+@PART A
+
+## 1 L 1 2 Process strategy
+Q: The pattern of decisions made in managing processes so that they achieve their competitive priorities is called ___________.
+A: Process strategy
+
+## 2 L 1 2 Process decisions
+Q: List the four basic process strategy decisions.
+A: Process structure (including layout), customer involvement, resource flexibility and capital intensity.
+
+## 1 L 1 2 Capital intensity
+Q: The mix of equipment and human skills in a process is called ___________.
+A: Capital intensity
+
+## 1 L 1 2 Resource flexibility
+Q: The ease with which employees and equipment can handle a wide variety of products, output levels, duties and functions is ___________.
+A: Resource flexibility
+
+## 2 L 1 2 Customer contact
+Q: Define customer contact.
+A: The extent to which the customer is present, actively involved and receives personal attention during the service process.
+
+## 1 L 1 2 Customer contact matrix
+Q: The customer-contact matrix brings together degree of customer contact, ___________ and process characteristics.
+A: Customization
+
+## 2 M 2 2 Divergence
+Q: Define process divergence.
+A: The extent to which a process is highly customized with considerable latitude as to how its tasks are performed.
+
+## 2 L 2 2 Flow
+Q: Differentiate between flexible flow and line flow.
+A: In a flexible flow, customers, materials or information move in diverse ways and paths criss-cross. In a line flow they move linearly from one operation to the next in a fixed sequence.
+
+## 2 L 1 2 Service structure
+Q: Name the three process structures for services.
+A: Front office, hybrid office and back office.
+
+## 1 L 1 2 Manufacturing structure
+Q: The product-process matrix brings together volume, ___________ and process characteristics.
+A: Product customization
+
+## 2 L 1 2 Process choice
+Q: List the four process choices in manufacturing.
+A: Job process, batch process, line process and continuous-flow process.
+
+## 1 M 2 2 Process choice
+Q: Petroleum refining is an example of a ___________ process.
+A: Continuous-flow
+
+## 1 L 2 2 Inventory strategies
+Q: In a make-to-order strategy, production begins only after receiving an ___________ from the customer.
+A: Order
+
+## 2 L 1 2 Inventory strategies
+Q: List the four production and inventory strategies to be coordinated with process choice.
+A: Design-to-order, make-to-order, assemble-to-order and make-to-stock.
+
+## 1 L 2 2 Inventory strategies
+Q: Combining a line process with a make-to-stock strategy is called ___________.
+A: Mass production
+
+## 2 M 2 2 Automation
+Q: Differentiate between fixed and flexible automation.
+A: Fixed automation produces one type of part in a fixed sequence of simple operations. Flexible (programmable) automation can be changed easily to handle various products, e.g. an industrial robot.
+
+## 2 M 2 2 Change strategies
+Q: What is process reengineering?
+A: The fundamental rethinking and radical redesign of processes to improve performance dramatically in cost, quality, service and speed.
+
+## 1 L 1 2 Capacity
+Q: The maximum rate of output of a process or system is its ___________.
+A: Capacity
+
+## 1 L 1 2 Utilization
+Q: The ratio of average output rate to maximum capacity, expressed as a percentage, is ___________.
+A: Utilization
+
+## 2 M 3 2 Utilization
+Q: A process has a capacity of 500 units a day and averages 400 units. Find utilization and capacity cushion.
+E: \text{Utilization} = \frac{400}{500} \times 100 = \mathbf{80\%}
+E: \text{Capacity cushion} = 100\% - 80\% = \mathbf{20\%}
+
+## 2 L 1 2 Capacity measures
+Q: When are output and input measures of capacity used?
+A: Output measures for high-volume processes with little variety (cars per day); input measures for low-volume flexible processes (number of workstations or workers).
+
+## 1 L 1 2 Economies of scale
+Q: When average unit cost falls as the output rate increases, the firm enjoys ___________.
+A: Economies of scale
+
+## 2 L 1 2 Economies of scale
+Q: State the four reasons for economies of scale.
+A: Spreading fixed costs, reducing construction costs, cutting costs of purchased materials and finding process advantages.
+
+## 2 M 2 2 Diseconomies of scale
+Q: What are diseconomies of scale? Give two causes.
+A: The rise in average cost per unit as a facility becomes too large, caused by complexity and loss of focus (inefficiency).
+
+## 1 L 1 2 Capacity cushion
+Q: The amount of reserve capacity a process uses to handle sudden demand increases or temporary capacity losses is the ___________.
+A: Capacity cushion
+
+## 2 L 1 2 Timing strategies
+Q: Name the two extreme strategies for expanding capacity.
+A: Expansionist strategy and wait-and-see strategy.
+
+## 2 L 1 2 Systematic approach
+Q: List the four steps in the systematic approach to long-term capacity decisions.
+A: Estimate capacity requirements; identify gaps; develop alternative plans; evaluate the alternatives qualitatively and quantitatively.
+
+## 1 L 2 2 Capacity gap
+Q: The difference between projected capacity requirement and current capacity is called the ___________.
+A: Capacity gap
+
+## 1 M 2 2 Alternatives
+Q: The alternative of doing nothing while evaluating capacity plans is called the ___________.
+A: Base case
+
+## 2 M 3 2 Capacity requirement
+Q: Current demand is 50 customers a day and is expected to double in five years. With a 20% cushion, what capacity is needed?
+E: \text{Capacity needed} = \frac{100}{1 - 0.20} = \mathbf{125 \text{ customers per day}}
+
+@PART B
+
+## 8 M 2 2 Process decisions
+Q: Explain the four major process strategy decisions and their implications, with a block diagram.
+A:
+F: fig-3-1 | 290 | Major decisions for designing effective processes (textbook Fig. 3.1)
+A: **Implications:** structure decides the flow and how resources are organized; involvement affects cost, quality and speed; flexibility decides the training and equipment needed; capital intensity trades fixed cost against variable cost. The four choices must fit the competitive priorities and each other.
+
+## 6 M 2 2 Principles
+Q: State and explain the three principles that are particularly important in process strategy.
+A:
+- **Fit:** make choices that fit the situation and make sense together; a matched process has a close strategic fit.
+- **Building blocks:** individual processes eventually make up the whole supply chain, so their cumulative effect on customer satisfaction is large.
+- **Interfaces:** whether processes are internal or external, management must attend to the interfaces between them through cross-functional coordination.
+
+## 8 M 2 2 Customer contact matrix
+Q: Explain the customer-contact matrix and the service process structures positioned on it.
+A: The matrix relates customer contact and customization (horizontal) to process divergence and flow (vertical). It is the starting point for evaluating and improving a service process.
+| **Structure** | **Customer contact** | **Divergence and flow** | **Example** |
+| Front office | High, customized | High divergence, flexible flows | Ticket counter, consulting |
+| Hybrid office | Moderate, standard services with options | Some dominant paths with exceptions | Banking, insurance, health care |
+| Back office | Low, standardized | Low divergence, line flows | Monthly fund balance reports |
+A: Desirable positions lie along the diagonal from front office to back office.
+F: fig-3-2 | 370 | Customer-contact matrix for service processes (textbook Fig. 3.2)
+
+## 6 M 2 2 Contact dimensions
+Q: Compare high and low customer contact on the various dimensions of contact.
+A:
+| **Dimension** | **High contact** | **Low contact** |
+| Physical presence | Present | Absent |
+| What is processed | People | Possessions or information |
+| Contact intensity | Active, visible | Passive, out of sight |
+| Personal attention | Personal | Impersonal |
+| Method of delivery | Face-to-face | Regular mail or e-mail |
+
+## 10 M 2 2 Product-process matrix
+Q: With the product-process matrix, explain the four manufacturing process choices.
+A: The matrix relates volume and customization (horizontal) to divergence and flow (vertical). Volume is the first determinant; good choices lie on the diagonal.
+| **Process** | **Volume / customization** | **Flow** | **Example** |
+| Job | Low volume, high customization | Flexible, unique sequence | Customized cabinets, metal casting |
+| Batch (small and large) | Moderate volume, multiple products | Dominant paths, some line flow | Standard components for assembly |
+| Line | High volume, few major products | Connected line, repetitive | Cars, appliances, toys |
+| Continuous | Very high volume, commodity | Rigid line, material never stops | Refining, steel, soft drinks |
+A: Moving down the diagonal, resources become less flexible, capital intensity rises and customer involvement falls.
+F: fig-3-3 | 370 | Product-process matrix for manufacturing processes (textbook Fig. 3.3)
+
+## 8 M 2 2 Inventory strategies
+Q: Explain the four inventory strategies that are coordinated with process choice, with examples.
+A:
+- **Design-to-order:** design and manufacture a new product to unique specifications using a job process (designer shoes).
+- **Make-to-order:** make to customer specifications in low volume with job or small-batch processes (medical equipment, castings, expensive homes).
+- **Assemble-to-order:** many variants from few subassemblies after the order; batch fabrication and line assembly; priorities are variety and fast delivery (personal computers).
+- **Make-to-stock:** hold finished goods for immediate delivery of standardized high-volume items with line or continuous processes (soft drinks, garden tools).
+F: fig-3-9 | 230 | Links of competitive priorities with manufacturing strategy (textbook Fig. 3.9)
+
+## 8 M 2 2 Customer involvement
+Q: Discuss the advantages and disadvantages of customer involvement in a process.
+A: Customer involvement is the way customers become part of the process and the extent of their participation, e.g. self-service fuel stations, IKEA.
+| **Possible advantages** | **Possible disadvantages** |
+| More net value to the customer | Can disrupt and reduce efficiency |
+| Better quality, faster delivery, more flexibility, lower cost | Managing timing and volume of demand is harder |
+| Lower product, shipping and inventory costs | Exposed facilities and employees; quality implications |
+| Better coordination across the supply chain | Needs costly interpersonal skills; layouts and more locations |
+
+## 8 M 2 2 Resource flexibility
+Q: Explain resource flexibility with respect to workforce and equipment.
+A: High divergence and flexible flows need flexible resources.
+A: **Workforce:** a flexible workforce can do many tasks at one or several workstations. It improves service reliability and relieves bottlenecks but needs more skill and training. Steady output favours permanent full-time staff; peaks and valleys favour part-time or temporary staff with a smaller core.
+A: **Equipment:** low volumes call for general-purpose equipment (low fixed cost, high variable cost). High volumes with low customization call for special-purpose equipment (high fixed cost, low variable cost). The break-even quantity of the two total-cost lines decides the choice.
+F: fig-3-7 | 220 | Relationship between process costs and product volume (textbook Fig. 3.7)
+
+## 6 M 3 2 Break-even
+Q: A firm can weld bicycle frames manually (equipment $10,000, $50 per frame) or with a robot ($400,000, $20 per frame). At what volume is it indifferent? Which is better for 15,000 frames?
+E: Q = \frac{F_{\text{robot}} - F_{\text{manual}}}{c_{\text{manual}} - c_{\text{robot}}} = \frac{400,000 - 10,000}{50 - 20} = \mathbf{13,000 \text{ frames}}
+A: Total cost at 15,000 frames:
+E: \text{Manual} = 10,000 + 50 \times 15,000 = \$760,000
+E: \text{Robot} = 400,000 + 20 \times 15,000 = \$700,000
+F: breakeven-welding | 280 | Break-even between manual and robot welding
+A: **Use the robot.**
+
+## 8 M 2 2 Capital intensity
+Q: Examine the advantages and disadvantages of automation. Distinguish fixed from flexible automation with two examples each.
+A: **Advantages:** higher productivity, consistent quality, lower variable cost. **Disadvantages:** high investment, poor economics at low volume, need for high utilization, less flexibility, effect on employment.
+| **Fixed automation** | **Flexible automation** |
+| One part or product in a fixed sequence | Easily reprogrammed for various products |
+| High volume, stable design, long life cycle | Low or high customization, changing products |
+| Large investment, inflexible, lowest unit cost | Versatile |
+| Examples: transfer lines, bottling machines | Examples: industrial robots, CNC machines |
+
+## 8 M 4 2 Strategic fit
+Q: Explain strategic fit and the decision patterns for service processes and manufacturing processes.
+A: Strategic fit means the four process decisions suit the situation and each other.
+A: **Services**
+- High customer contact (front office): more divergence and flexible flows, more customer involvement, more resource flexibility.
+- Low customer contact (back office): less divergence and line flows, less involvement, less flexibility.
+- Capital intensity varies with volume in both.
+F: fig-3-8 | 350 | Decision patterns for service processes (textbook Fig. 3.8)
+A: **Manufacturing**
+- Low volume, make-to-order (job process): more divergence, more customer involvement, more flexibility, less capital intensity.
+- High volume, make-to-stock (line, continuous): less divergence, line flows, less involvement and flexibility, more capital intensity.
+F: fig-3-10 | 350 | Decision patterns for manufacturing processes (textbook Fig. 3.10)
+
+## 8 M 4 2 Application
+Q: How do the process strategies of eBay and McDonald's differ, and how do the choices relate to customer-introduced variability?
+A: **eBay:** customers do most of the work (list, search, bid, pay, rate). High involvement, a highly automated IT platform, and variability introduced by customers is absorbed by self-service and software.
+A: **McDonald's:** a standardized menu, limited customization, specialized tasks and equipment, line-like flows, moderate involvement (order and clear the table). Variability is reduced by limiting choices to protect low cost, consistency and speed.
+A: eBay **accommodates** customer variability; McDonald's **restricts** it.
+
+## 8 M 2 2 Reengineering
+Q: Identify and explain the key elements of process reengineering.
+A:
+| **Element** | **Description** |
+| Critical processes | Focus on core business processes |
+| Strong leadership | Senior executives must lead to overcome resistance |
+| Cross-functional teams | Members from every affected function; empowered teams |
+| Information technology | Primary enabler; design around information flows |
+| Clean-slate philosophy | Start from how the customer wants to deal with the company |
+| Process analysis | Understand what the current process does and how well |
+
+## 8 M 2 2 Change strategies
+Q: Differentiate between process reengineering and process improvement with examples.
+A:
+| **Process reengineering** | **Process improvement** |
+| Radical rethinking and redesign | Systematic study to improve the existing process |
+| Dramatic gains | Incremental, continuous gains |
+| Clean slate | Starts from the current process |
+| Top-down, high risk and cost | Individuals or teams, low risk |
+| e.g. replacing paper order handling with an integrated online system | e.g. removing an unnecessary approval step |
+
+## 6 M 2 2 Layout
+Q: Define layout and state the three basic steps in designing one.
+A: A layout is the physical arrangement of operations or departments relative to each other.
+- **Gather information:** space requirements, available space and closeness factors.
+- **Develop a block plan:** allocate space and place each operation, using a closeness matrix.
+- **Design the detailed layout.**
+
+## 8 M 3 2 Layout
+Q: Daily trips between departments are: A-B 20, A-C 80, A-D 10, B-C 30, B-D 70, C-D 25. Departments are on a 2 x 2 grid of unit spacing: top row A, B; bottom row D, C. Find the weighted-distance score using rectilinear distance and suggest an improvement.
+A: Positions: A(0,1), B(1,1), C(1,0), D(0,0).
+| **Pair** | **Trips** | **Distance** | **Trips x distance** |
+| A-B | 20 | 1 | 20 |
+| A-C | 80 | 2 | 160 |
+| A-D | 10 | 1 | 10 |
+| B-C | 30 | 1 | 30 |
+| B-D | 70 | 2 | 140 |
+| C-D | 25 | 1 | 25 |
+| **Total** | | | **385** |
+A: The heaviest pairs (A-C, B-D) are diagonal. **Interchange B and C** (top row A, C; bottom row D, B):
+E: \text{New score} = 20(2) + 80(1) + 10(1) + 30(1) + 70(1) + 25(2) = \mathbf{280}
+F: layout-trips | 330 | Current and proposed block plans
+
+## 10 M 2 2 Economies of scale
+Q: Explain economies and diseconomies of scale with a sketch and examples.
+A: **Economies of scale:** average unit cost falls as output rate rises because of:
+- spreading fixed costs over more units,
+- lower construction cost per unit of capacity (doubling size does not double cost),
+- discounts and bargaining power on purchases,
+- process advantages such as learning, dedicated resources, less inventory and fewer changeovers.
+A: **Diseconomies of scale:** beyond a point, complexity, loss of focus and inefficiency raise unit cost.
+F: fig-6-1 | 340 | Economies and diseconomies of scale (textbook Fig. 6.1)
+A: The 500-bed hospital has the lowest minimum: economies of scale up to 500 beds, diseconomies beyond.
+
+## 10 M 4 2 Timing and sizing
+Q: Explain capacity timing and sizing strategies with diagrams.
+A: **Expansionist:** large, infrequent jumps that stay ahead of demand. Minimizes lost sales, gives economies of scale and faster learning, supports price competition and may pre-empt competitors.
+A: **Wait-and-see:** small, frequent increments that lag demand; shortfalls met by overtime, temporary workers, subcontracting and postponed maintenance. Reduces the risk of over-expansion and obsolete technology.
+A: **Follow-the-leader:** an intermediate strategy of expanding when competitors do.
+F: fig-6-2 | 392 | Two capacity strategies (textbook Fig. 6.2)
+
+## 8 M 2 2 Capacity cushion
+Q: What factors decide the size of the capacity cushion? When are large and small cushions preferred?
+E: \text{Capacity cushion} = 100\% - \text{Average utilization (\%)}
+A: **Large cushion:** uncertain or variable demand, changing product mix, unreliable supply or absenteeism, service processes where waiting hurts (hotels: 30 to 40%), and lumpy capacity additions.
+A: **Small cushion:** capital-intensive industries where idle capacity is expensive (paper: under 10%). It also exposes inefficiencies such as absenteeism and unreliable suppliers.
+
+## 12 M 3 2 Systematic approach
+Q: Explain the systematic approach to long-term capacity decisions.
+A: **1. Estimate requirements** using forecasts of demand, productivity, competition and technology, with a cushion. With an output measure:
+E: \text{Capacity required} = \frac{\text{Demand}}{1 - C}
+A: With an input measure (number of machines M), for one product without setups:
+E: M = \frac{Dp}{N \left[ 1 - \frac{C}{100} \right]}
+A: With setups and several products:
+E: M = \frac{\left[ Dp + \frac{D}{Q}s \right]_1 + \left[ Dp + \frac{D}{Q}s \right]_2 + \cdots + \left[ Dp + \frac{D}{Q}s \right]_n}{N \left[ 1 - \frac{C}{100} \right]}
+A: D = demand, p = processing time per unit, Q = lot size, s = setup time, N = hours per machine a year, C = capacity cushion (%).
+A: **2. Identify gaps:** compare requirement M with current capacity, operation by operation.
+A: **3. Develop alternatives:** the base case (do nothing) and different timing and sizing options.
+A: **4. Evaluate:** qualitatively (strategic fit, demand uncertainty, competitor reaction, technology) and quantitatively (incremental cash flows, NPV, IRR); then choose.
+
+## 10 M 3 2 Capacity requirement
+Q: A copy centre works 250 days a year, one 8-hour shift, with a 15% cushion and 3 machines. Client X: demand 2,000 copies, 0.5 h/copy, lot size 20, setup 0.25 h. Client Y: 6,000 copies, 0.7 h/copy, lot size 30, setup 0.40 h. How many machines are needed?
+E: \text{Hours for X} = 2,000(0.5) + \frac{2,000}{20}(0.25) = 1,025
+E: \text{Hours for Y} = 6,000(0.7) + \frac{6,000}{30}(0.40) = 4,280
+E: N = 250 \times 8 \times (1 - 0.15) = 1,700 \text{ hours per machine}
+E: M = \frac{1,025 + 4,280}{1,700} = \frac{5,305}{1,700} = 3.12
+A: So **4 machines** are needed: a gap of 1 machine (which could instead be covered by overtime or subcontracting).
+
+## 12 H 4 2 Cash flow analysis
+Q: A restaurant's dining room handles 105,000 meals a year but the kitchen only 80,000. Demand is 90,000 next year, rising by 10,000 each year. Expanding both to 130,000 costs $200,000 now. A meal sells at $10 with a 20% pretax margin. Find the pretax incremental cash flows for five years and the NPV at 10%.
+E: \text{Contribution per extra meal} = 0.20 \times 10 = \$2
+A: The base case (do nothing) sells 80,000 meals a year.
+| **Year** | **Demand** | **Extra meals** | **Cash flow ($)** | **Present value at 10% ($)** |
+| 0 | | | -200,000 | -200,000 |
+| 1 | 90,000 | 10,000 | 20,000 | 18,182 |
+| 2 | 100,000 | 20,000 | 40,000 | 33,058 |
+| 3 | 110,000 | 30,000 | 60,000 | 45,079 |
+| 4 | 120,000 | 40,000 | 80,000 | 54,641 |
+| 5 | 130,000 | 50,000 | 100,000 | 62,092 |
+E: NPV = \sum_{t=0}^{5} \frac{CF_t}{(1.10)^t} = \mathbf{\$13,052}
+A: **The NPV is positive, so expand.** Capacity of 130,000 exactly meets year-5 demand.
+
+## 8 M 3 2 Utilization (manual 6.1)
+Q: Over 3 days a medical centre used 30 labour rooms for 60 births (24 h each), 15 combined labour-delivery rooms for 45 births (24 h each) and 3 delivery rooms for 60 births (1 h each). Which has the highest utilization?
+A:
+| **Room type** | **Capacity (h)** | **Used (h)** | **Utilization** |
+| Labour | 30 × 72 = 2,160 | 1,440 | 66.67% |
+| Labour-delivery | 15 × 72 = 1,080 | 1,080 | 100% |
+| Delivery | 3 × 72 = 216 | 60 | 27.78% |
+E: \text{Utilization} = \frac{\text{Hours used}}{\text{Capacity hours}} \times 100
+A: **The combined labour-delivery rooms** are the constraint; they have no cushion.
+
+## 6 M 3 2 Break-even (manual 3.2)
+Q: Process A has a fixed cost of $50,000 and variable cost of $700 a unit; process B has $400,000 and $200. Expected volume is 800 units. Which process should be chosen?
+E: 50,000 + 700Q = 400,000 + 200Q
+E: Q = \frac{400,000 - 50,000}{700 - 200} = \mathbf{700 \text{ units}}
+A: The expected 800 units exceed 700. Total cost at 800 units:
+E: \text{Process A} = 50,000 + 700(800) = \$610,000
+E: \text{Process B} = 400,000 + 200(800) = \$560,000
+F: breakeven-process | 280 | Break-even between processes A and B
+A: **Choose process B.**
+
+## 8 M 3 2 Layout (manual 3.7)
+Q: Closeness ratings are A-B 12, A-C 10, A-D 8, B-C 20, B-D 6. The current 2 x 2 block plan has A, B in the top row and C, D in the bottom row. Find the weighted-distance score (rectilinear) and improve it.
+E: \text{Current score} = 12(1) + 10(1) + 8(2) + 20(2) + 6(1) = \mathbf{84}
+A: Switch C and D (bottom row D, C):
+E: \text{New score} = 12(1) + 10(2) + 8(1) + 20(1) + 6(2) = \mathbf{72}
+F: layout-closeness | 330 | Current and proposed block plans
+A: The improved plan places B next to C, the pair with the highest rating.
+
+## 12 H 3 2 Capacity (manual 6.4)
+Q: A brake supplier runs 2 shifts of 8 h, 5 days a week, 52 weeks, with a 20% cushion, and has 3 machines. Total processing and setup hours for next year's components are: pessimistic 3,600 and 1,974.2; expected 4,750 and 2,739.6; optimistic 6,650 and 4,106.3. Find the machines needed. Can short-term options adding 20% capacity close any gap?
+E: N = 2 \times 8 \times 5 \times 52 \times (1 - 0.20) = 3,328 \text{ hours per machine}
+E: M = \frac{\text{Hours needed}}{N}
+A:
+| **Forecast** | **Hours needed** | **Machines** | **Rounded** | **Gap** |
+| Pessimistic | 5,574.2 | 1.67 | 2 | 0 |
+| Expected | 7,489.6 | 2.25 | 3 | 0 |
+| Optimistic | 10,756.3 | 3.23 | 4 | 1 |
+A: With 20% extra from short-term options, three machines give
+E: 3 \times 3,328 \times 1.2 = 11,981 \text{ hours}
+A: This exceeds the 10,756 hours needed, so **the gap can be closed**.
+
+## 12 H 3 2 Capacity (manual 6.13)
+Q: A swing-set maker has 4 machines, working 250 days of 8 hours with a 20% cushion. Product X: demand 20,000, 7 min/unit, lot 50, setup 30 min. Product Y: demand 10,000, 20 min/unit, lot 30, setup 45 min. (a) Is capacity enough? (b) What if demand for Y becomes 20,000 and its setup falls to 30 min?
+E: N = 250 \times 8 \times 60 \times (1 - 0.20) = 96,000 \text{ minutes per machine}
+A: (a) Current demand
+E: \text{Minutes} = 20,000(7) + 400(30) + 10,000(20) + 333.3(45) = 367,000
+E: M = \frac{367,000}{96,000} = 3.82 \Rightarrow \mathbf{4 \text{ machines: sufficient}}
+A: (b) Demand for Y doubles and its setup falls to 30 minutes
+E: \text{Minutes} = 20,000(7) + 400(30) + 20,000(20) + 666.7(30) = 572,000
+E: M = \frac{572,000}{96,000} = 5.96 \Rightarrow \mathbf{6 \text{ machines: short by 2}}
+
+## 10 H 4 2 Cash flow (manual 6.11)
+Q: Machine 1 costs $500,000 and saves 150,000, 202,500, 210,000, 217,500 and 382,500 in years 1 to 5. Machine 2 costs $900,000 and saves 250,000, 337,500, 350,000, 362,500 and 637,500. Using a 12% discount rate, which should be bought?
+A:
+| **Year** | **1** | **2** | **3** | **4** | **5** | **NPV ($)** |
+| Machine 1 present value | 133,929 | 161,432 | 149,474 | 138,225 | 217,041 | **300,100** |
+| Machine 2 present value | 223,214 | 269,053 | 249,123 | 230,375 | 361,735 | **433,500** |
+E: NPV = \sum_{t=1}^{5} \frac{\text{Saving}_t}{(1.12)^t} - \text{Investment}
+A: **Buy machine 2**, which has the higher NPV.

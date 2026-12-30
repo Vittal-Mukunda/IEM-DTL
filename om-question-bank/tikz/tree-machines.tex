@@ -1,0 +1,26 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.8pt,
+  d/.style={draw=black!70,fill=orange!25,minimum size=6mm,inner sep=1pt,font=\footnotesize},
+  c/.style={draw=black!70,fill=cyan!20,circle,minimum size=6mm,inner sep=0pt},
+  v/.style={font=\footnotesize\bfseries,below=1pt},
+  t/.style={font=\scriptsize,anchor=south west,inner sep=2pt},
+  p/.style={font=\scriptsize,anchor=west}]
+% #1 start, #2 end of the slope, #3 end of the flat part, #4 label, #5 payoff
+\def\br#1#2#3#4#5{\draw[draw=black!55] (#1) -- (#2) -- (#3); \node[t] at (#2) {#4}; \node[p] at (#3) {#5};}
+\node[d] (n1) at (0,0) {1};
+\node[c] (one) at (3,1.6) {};  \node[c] (two) at (3,-1.6) {};
+\draw[draw=black!55] (n1) -- (one) node[midway,sloped,above,font=\scriptsize] {One machine};
+\draw[draw=black!55] (n1) -- (two) node[midway,sloped,below,font=\scriptsize] {Two machines};
+\node[v] at (one.south) {\$152}; \node[v] at (two.south) {\$162};
+\node[v] at (n1.south) {\$162};
+\br{one}{4.4,2.5}{9,2.5}{Low demand [0.2]}{\$120}
+\br{one}{4.4,0.9}{9,0.9}{High demand [0.8]: subcontract}{\$160}
+\br{two}{4.4,-0.9}{9,-0.9}{Low demand [0.2]}{\$90}
+\br{two}{4.4,-2.5}{9,-2.5}{High demand [0.8]}{\$180}
+\node[font=\scriptsize] at (4.5,-3.2) {Payoffs in \$000};
+\end{tikzpicture}
+\end{document}

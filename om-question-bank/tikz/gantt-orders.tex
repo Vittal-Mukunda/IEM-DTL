@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{tikzpicture}[x=0.42cm,y=1cm,line width=0.6pt]
+% #1 row height, #2 start, #3 end, #4 job
+\def\bar#1#2#3#4{\draw[fill=cyan!25] (#2,#1-.32) rectangle (#3,#1+.32); \node[font=\footnotesize\bfseries] at ({(#2+#3)/2},#1) {#4};}
+\foreach \t in {0,4,...,32} {\draw[gray!35] (\t,-.55) -- (\t,1.55); \node[font=\scriptsize] at (\t,-.8) {\t};}
+\node[anchor=east,font=\footnotesize] at (0,1) {Deburring};
+\node[anchor=east,font=\footnotesize] at (0,0) {Heat treatment};
+\node[font=\footnotesize] at (32/2,-1.25) {Time (days)};
+\bar{1}{0}{1}{5}\bar{1}{1}{3}{1}\bar{1}{3}{6}{2}\bar{1}{6}{9}{4}\bar{1}{9}{16}{3}\bar{1}{16}{24}{6}
+\bar{0}{1}{6}{5}\bar{0}{6}{12}{1}\bar{0}{12}{17}{2}\bar{0}{17}{25}{4}\bar{0}{25}{29}{3}\bar{0}{29}{31}{6}
+\end{tikzpicture}
+\end{document}

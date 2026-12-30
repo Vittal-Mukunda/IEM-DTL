@@ -132,6 +132,11 @@ const nextConfig: NextConfig = {
       ...[
         "/notes/sem5/question-papers/see-past-year-question-papers.pdf",
         "/notes/sem5/operations-management/question-bank-model-answers.pdf",
+        "/notes/sem5/operations-management/question-bank-unit-1.pdf",
+        "/notes/sem5/operations-management/question-bank-unit-2.pdf",
+        "/notes/sem5/operations-management/question-bank-unit-3.pdf",
+        "/notes/sem5/operations-management/question-bank-unit-4.pdf",
+        "/notes/sem5/operations-management/question-bank-unit-5.pdf",
         "/notes/sem5/quality-assurance/question-bank-model-answers.pdf",
         "/notes/sem5/finance-accounting-and-costing/question-bank-model-answers-units-1-2.pdf",
       ].map((source) => ({

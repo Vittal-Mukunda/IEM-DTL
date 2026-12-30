@@ -1,0 +1,385 @@
+@UNIT III | Forecasting Demand
+
+@PART A
+
+## 1 L 1 3 Forecasting
+Q: A prediction of future events used for planning purposes is called a ___________.
+A: Forecast
+
+## 1 L 2 3 Forecasting and planning
+Q: The process of making management decisions on how to deploy resources to best respond to demand forecasts is ___________.
+A: Planning
+
+## 1 L 1 3 Time series
+Q: Repeated observations of demand in their order of occurrence form a ___________.
+A: Time series
+
+## 2 L 1 3 Demand patterns
+Q: Name the five basic demand patterns.
+A: Horizontal, trend, seasonal, cyclical and random.
+
+## 2 M 2 3 Demand patterns
+Q: Distinguish between seasonal and cyclical patterns.
+A: A seasonal pattern is a repeatable rise or fall depending on the time of day, week, month or season. A cyclical pattern is a less predictable rise or fall over longer periods (years or decades).
+
+## 1 L 1 3 Aggregation
+Q: Clustering similar services or products into families before forecasting is called ___________.
+A: Aggregation
+
+## 1 L 1 3 SKU
+Q: An individual item held in inventory somewhere along the supply chain is called a ___________.
+A: Stock-keeping unit (SKU)
+
+## 2 L 2 3 Key decisions
+Q: What two decisions must a manager make before using a forecasting technique?
+A: What to forecast (level of aggregation and units) and which type of forecasting technique to use.
+
+## 2 L 1 3 Judgment methods
+Q: List four judgment methods of forecasting.
+A: Salesforce estimates, executive opinion, market research and the Delphi method.
+
+## 1 L 1 3 Delphi
+Q: Gaining consensus from a group of experts while maintaining their anonymity is the ___________ method.
+A: Delphi
+
+## 1 L 1 3 Technological forecasting
+Q: The application of executive opinion to keep abreast of the latest advances in technology is called ___________.
+A: Technological forecasting
+
+## 1 L 1 3 Causal methods
+Q: In linear regression, the variable to be forecasted is called the ___________ variable.
+A: Dependent
+
+## 2 M 1 3 Regression
+Q: Write the simple linear regression equation and name the terms.
+E: Y = a + bX
+A: Y is the dependent variable, X the independent variable, a the Y-intercept and b the slope.
+
+## 2 M 2 3 Regression statistics
+Q: What do the correlation coefficient r and the coefficient of determination r² indicate?
+A: r measures the direction and strength of the relationship (-1 to +1). r² is the proportion of variation in the dependent variable explained by the regression line (0 to 1).
+
+## 1 L 1 3 Time series methods
+Q: The forecast for the next period equals the demand for the current period in the ___________ forecast.
+A: Naïve
+
+## 2 M 3 3 Naive forecast
+Q: Demand was 108 units two weeks ago and 120 units last week. Give the trend-adjusted naïve forecast for this week.
+E: F = 120 + (120 - 108) = \mathbf{132 \text{ units}}
+
+## 1 L 1 3 Moving average
+Q: A moving average in which each demand in the average can have its own weight, summing to 1.0, is the ___________ method.
+A: Weighted moving average
+
+## 2 M 2 3 Moving average
+Q: What is the effect of increasing n in a moving average?
+A: The forecast becomes more stable (damps random noise) but responds more slowly to real changes in demand. It suits stable demand.
+
+## 1 M 2 3 Exponential smoothing
+Q: In exponential smoothing, a larger value of alpha gives more weight to ___________ demand.
+A: Recent
+
+## 2 M 1 3 Exponential smoothing
+Q: Write the exponential smoothing formula.
+E: F_{t+1} = \alpha D_t + (1 - \alpha)F_t \quad (0 \le \alpha \le 1)
+
+## 1 L 1 3 Forecast error
+Q: The sum of forecast errors, which measures bias, is abbreviated ___________.
+A: CFE (cumulative forecast error)
+
+## 2 M 1 3 Forecast error
+Q: Define MAD and MAPE.
+A: MAD is the mean absolute deviation and MAPE the mean absolute percent error:
+E: MAD = \frac{\sum \left| E_t \right|}{n}
+E: MAPE = \frac{\sum \left( \left| E_t \right| / D_t \right) (100)}{n}
+
+## 1 M 1 3 Tracking signal
+Q: Tracking signal = CFE divided by ___________.
+A: MAD
+
+## 1 L 1 3 Combination forecast
+Q: A forecast produced by averaging independent forecasts from different methods is a ___________ forecast.
+A: Combination
+
+## 2 L 1 3 Focus forecasting
+Q: What is focus forecasting?
+A: A method that selects the best forecast from a group of forecasts made by individual techniques, using the one with the least error for the next period.
+
+## 1 M 2 3 Holdout
+Q: Actual demands from recent periods set aside to test models developed from earlier data are called a ___________.
+A: Holdout sample
+
+@PART B
+
+## 8 M 2 3 Forecasting
+Q: Explain why forecasting is important across the organization and the supply chain.
+A:
+- **Finance:** cash flows and capital requirements.
+- **Human resources:** hiring and training needs.
+- **Marketing:** source of sales forecasts because it is closest to customers.
+- **Operations and supply chain:** output levels, purchases, workforce and output schedules, inventories and long-term capacity.
+- **Supply chain level:** coordination with customers and suppliers.
+- **Process level:** designing processes and dealing with bottlenecks.
+
+## 8 M 2 3 Demand patterns
+Q: Explain the five basic patterns of a demand time series with sketches.
+A:
+| **Pattern** | **Description** |
+| Horizontal | Fluctuation around a constant mean |
+| Trend | Systematic increase or decrease in the mean |
+| Seasonal | Repeatable rises and falls by hour, day, month, season |
+| Cyclical | Gradual, less predictable rises and falls over years |
+| Random | Unforecastable variation |
+F: fig-14-1 | 370 | Patterns of demand (textbook Fig. 14.1)
+
+## 8 M 2 3 Judgment methods
+Q: Explain the judgment methods of forecasting. When are they used?
+A: Used when no adequate history exists, e.g. a new product or expected technology change.
+- **Salesforce estimates:** periodic estimates of future demand by sales staff; local knowledge but possible bias.
+- **Executive opinion:** experience and knowledge of one or more managers summarized into a forecast.
+- **Market research:** hypotheses tested through surveys: questionnaire, sample, analysis.
+- **Delphi method:** anonymous experts answer in rounds, with summaries fed back until consensus.
+
+## 8 M 2 3 Delphi
+Q: Explain the Delphi method with its advantages and limitations.
+A: A coordinator sends questions to outside experts who need not know who else takes part. The coordinator summarizes the responses statistically with the arguments given, returns the report, and participants revise. Rounds continue until consensus.
+A: **Advantages:** no domination by strong personalities, useful when there is no historical data or in-house experience.
+A: **Limitations:** slow and time-consuming; depends on the choice of experts and wording of questions; participants may drop out; no accountability for responses.
+
+## 8 M 2 3 Methods overview
+Q: Classify and explain the forecasting methods used in operations management.
+A:
+- **Judgment methods:** salesforce estimates, executive opinion, market research, Delphi.
+- **Causal methods:** relate demand to independent variables such as advertising and economic conditions, e.g. linear regression; good for turning points and long range.
+- **Time-series methods:** use past demand only: naïve, simple and weighted moving average, exponential smoothing, multiplicative seasonal.
+- **Trend projection with regression:** hybrid of time-series and causal methods, F(t) = a + bt.
+
+## 8 M 3 3 Regression
+Q: Weekly demand for weeks 1 to 5 was 150, 157, 162, 166 and 177. Fit a simple linear regression and forecast week 6.
+A:
+| **X** | **Y** | **XY** | **X²** |
+| 1 | 150 | 150 | 1 |
+| 2 | 157 | 314 | 4 |
+| 3 | 162 | 486 | 9 |
+| 4 | 166 | 664 | 16 |
+| 5 | 177 | 885 | 25 |
+| **15** | **812** | **2,499** | **55** |
+E: b = \frac{\sum XY - n \bar{x} \bar{y}}{\sum X^2 - n \bar{x}^2} = \frac{2,499 - 5(3)(162.4)}{55 - 45} = 6.3
+E: a = \bar{y} - b \bar{x} = 162.4 - 6.3(3) = 143.5
+E: \mathbf{Y = 143.5 + 6.3X}
+E: \text{Week 6 forecast} = 143.5 + 6.3(6) = \mathbf{181.3 \text{ units}}
+F: fig-14-3 | 220 | Linear regression line relative to actual data (textbook Fig. 14.3)
+
+## 10 M 3 3 Trend projection
+Q: Sales for six months were 110, 118, 121, 130, 138 and 141 units. Using trend projection with regression, find the trend equation and forecast months 7 and 8. State one advantage and one disadvantage of the method.
+E: n = 6, \quad \sum t = 21, \quad \sum D = 758, \quad \sum tD = 2,765, \quad \sum t^2 = 91
+E: b = \frac{2,765 - 6(3.5)(126.33)}{91 - 6(3.5)^2} = \frac{112}{17.5} = 6.4
+E: a = 126.33 - 6.4(3.5) = 103.93
+E: \mathbf{F_t = 103.93 + 6.4t}
+E: F_7 = \mathbf{148.7 \text{ units}}, \quad F_8 = \mathbf{155.1 \text{ units}}
+A: The coefficient of determination r² = 0.98 shows a close fit.
+A: **Advantage:** can forecast well into the future. **Disadvantage:** not adaptive unless only recent data are used.
+
+## 8 M 3 3 Moving average
+Q: Patient arrivals in weeks 1 to 3 were 400, 380 and 411. (a) Compute a three-week moving average forecast for week 4. (b) If week 4 arrivals are 415, find the error. (c) Forecast week 5.
+A: (a) Forecast for week 4
+E: F_4 = \frac{411 + 380 + 400}{3} = \mathbf{397 \text{ patients}}
+A: (b) Error for week 4 (demand was higher than forecast)
+E: E_4 = D_4 - F_4 = 415 - 397 = \mathbf{18 \text{ patients}}
+A: (c) Forecast for week 5
+E: F_5 = \frac{415 + 411 + 380}{3} = \mathbf{402 \text{ patients}}
+F: fig-14-5 | 220 | Weekly patient arrivals at the clinic (textbook Fig. 14.5)
+
+## 8 M 3 3 Exponential smoothing
+Q: For the same clinic, use exponential smoothing with α = 0.10 and an initial forecast equal to the average of weeks 1 and 2. Find the week 4 forecast, its error if demand is 415, and the week 5 forecast.
+E: F_3 = \frac{400 + 380}{2} = 390
+E: F_4 = 0.10(411) + 0.90(390) = \mathbf{392.1} \quad \text{(about 392)}
+E: E_4 = 415 - 392 = \mathbf{23 \text{ patients}}
+E: F_5 = 0.10(415) + 0.90(392.1) = \mathbf{394.4} \quad \text{(about 394)}
+
+## 10 M 4 3 Comparing methods
+Q: Pizza demand for six successive weeks was 50, 65, 52, 56, 55 and 60. Forecast weeks 4 to 6 by (a) a 3-week simple moving average and (b) a weighted moving average (0.5, 0.3, 0.2, latest first). Compare using MAD (round forecasts to whole pizzas) and forecast week 7.
+A:
+| **Week** | **Demand** | **SMA** | **|Error|** | **WMA** | **|Error|** |
+| 4 | 56 | 56 | 0 | 56 | 0 |
+| 5 | 55 | 58 | 3 | 57 | 2 |
+| 6 | 60 | 54 | 6 | 55 | 5 |
+| **MAD** | | | **3.0** | | **2.3** |
+E: \text{Week 7 (SMA)} = \frac{60 + 55 + 56}{3} = \mathbf{57}
+E: \text{Week 7 (WMA)} = 0.5(60) + 0.3(55) + 0.2(56) = 57.7 \approx \mathbf{58}
+A: **The weighted moving average is better** (lower MAD).
+
+## 12 M 4 3 Forecast error
+Q: Actual demand and forecasts for eight months are: D = 200, 240, 300, 270, 230, 260, 210, 275; F = 225, 220, 285, 290, 250, 240, 250, 240. Calculate CFE, MSE, standard deviation, MAD, MAPE and tracking signal, and interpret them.
+A:
+| **t** | **D** | **F** | **E** | **E²** | **|E|** | **|E|/D %** |
+| 1 | 200 | 225 | -25 | 625 | 25 | 12.5 |
+| 2 | 240 | 220 | 20 | 400 | 20 | 8.3 |
+| 3 | 300 | 285 | 15 | 225 | 15 | 5.0 |
+| 4 | 270 | 290 | -20 | 400 | 20 | 7.4 |
+| 5 | 230 | 250 | -20 | 400 | 20 | 8.7 |
+| 6 | 260 | 240 | 20 | 400 | 20 | 7.7 |
+| 7 | 210 | 250 | -40 | 1,600 | 40 | 19.0 |
+| 8 | 275 | 240 | 35 | 1,225 | 35 | 12.7 |
+| **Total** | | | **-15** | **5,275** | **195** | **81.3** |
+E: CFE = \sum E_t = -15, \quad \bar{E} = \frac{-15}{8} = -1.875
+E: MSE = \frac{\sum E_t^2}{n} = \frac{5,275}{8} = 659.4
+E: \sigma = \sqrt{\frac{\sum (E_t - \bar{E})^2}{n - 1}} = 27.4
+E: MAD = \frac{\sum \left| E_t \right|}{n} = \frac{195}{8} = 24.4
+E: MAPE = \frac{81.3\%}{8} = 10.2\%
+E: \text{Tracking signal} = \frac{CFE}{MAD} = \frac{-15}{24.375} = -0.62
+A: There is a slight bias to over-forecast; the signal is small, so the method is not seriously biased. Errors average about 10% of demand.
+
+## 8 M 2 3 Forecast error
+Q: Explain the importance of measuring forecast error and the measures used, with formulae.
+A: Errors show how good a method is, whether it is biased, and how much safety stock or capacity cushion is needed. They guide the choice of method and parameters.
+| **Measure** | **Formula** | **Indicates** |
+| CFE | \(\sum (D_t - F_t)\) | Bias |
+| Average error | \(\frac{CFE}{n}\) | Mean bias |
+| MSE | \(\frac{\sum E_t^2}{n}\) | Dispersion, penalizes large errors |
+| σ | \(\sqrt{\frac{\sum (E_t - \bar{E})^2}{n - 1}}\) | Spread of errors |
+| MAD | \(\frac{\sum \left| E_t \right|}{n}\) | Average size of error |
+| MAPE | \(\frac{\sum (\left| E_t \right| / D_t)(100)}{n}\) | Error relative to demand |
+| Tracking signal | \(\frac{CFE}{MAD}\) | Whether the method tracks demand |
+F: fig-14-8 | 210 | Tracking signal with control limits (textbook Fig. 14.8)
+
+## 12 H 4 3 Exponential smoothing
+Q: Monthly demand (January to December) was 37, 40, 41, 37, 45, 51, 43, 47, 56, 52, 55, 54. Forecast next January by exponential smoothing with α = 0.3 and α = 0.5, taking January's demand as the first forecast. Which is better?
+A:
+E: F_{t+1} = \alpha D_t + (1 - \alpha)F_t
+
+| **Month** | **Demand** | **F (α = 0.3)** | **F (α = 0.5)** |
+| Jan | 37 | - | - |
+| Feb | 40 | 37.00 | 37.00 |
+| Mar | 41 | 37.90 | 38.50 |
+| Apr | 37 | 38.83 | 39.75 |
+| May | 45 | 38.28 | 38.38 |
+| Jun | 51 | 40.30 | 41.69 |
+| Jul | 43 | 43.51 | 46.34 |
+| Aug | 47 | 43.36 | 44.67 |
+| Sep | 56 | 44.45 | 45.84 |
+| Oct | 52 | 47.91 | 50.92 |
+| Nov | 55 | 49.14 | 51.46 |
+| Dec | 54 | 50.90 | 53.23 |
+| Next Jan | | **51.83** | **53.61** |
+A: MAD (Feb to Dec) is 4.92 for α = 0.3 and 4.13 for α = 0.5, and the bias (CFE) is smaller for 0.5. **α = 0.5 is better** because demand has an upward trend.
+
+## 14 H 3 3 Time series
+Q: Orders for January to October were 120, 90, 100, 75, 110, 50, 75, 130, 110, 90. Forecast November by (a) naïve, (b) 3-month moving average, (c) 5-month moving average and (d) 3-month weighted moving average with weights 0.50, 0.33, 0.17 (latest first).
+A: (a) Naïve: the October demand
+E: F_{11} = D_{10} = \mathbf{90}
+A: (b) 3-month moving average
+E: F_{11} = \frac{90 + 110 + 130}{3} = \mathbf{110}
+A: (c) 5-month moving average
+E: F_{11} = \frac{90 + 110 + 130 + 75 + 50}{5} = \mathbf{91}
+A: (d) 3-month weighted moving average
+E: F_{11} = 0.50(90) + 0.33(110) + 0.17(130) = \mathbf{103.4}
+A: The 5-month average is smoothest; the naïve and weighted forecasts respond fastest to recent change.
+
+## 14 H 4 3 Seasonal forecasting
+Q: Quarterly customers for four years are given below. Using the multiplicative seasonal method, forecast each quarter of year 5 if annual demand is 2,600.
+| **Quarter** | **Year 1** | **Year 2** | **Year 3** | **Year 4** |
+| 1 | 45 | 70 | 100 | 100 |
+| 2 | 335 | 370 | 585 | 725 |
+| 3 | 520 | 590 | 830 | 1,160 |
+| 4 | 100 | 170 | 285 | 215 |
+| Total | 1,000 | 1,200 | 1,800 | 2,200 |
+A: Average quarterly demand in years 1 to 4: 250, 300, 450, 550.
+E: \text{Seasonal factor} = \frac{\text{Actual demand in the quarter}}{\text{Average quarterly demand of that year}}
+| **Quarter** | **Y1** | **Y2** | **Y3** | **Y4** | **Average factor** | **Year 5 forecast** |
+| 1 | 0.180 | 0.233 | 0.222 | 0.182 | 0.2043 | **133** |
+| 2 | 1.340 | 1.233 | 1.300 | 1.318 | 1.2979 | **844** |
+| 3 | 2.080 | 1.967 | 1.844 | 2.109 | 2.0001 | **1,300** |
+| 4 | 0.400 | 0.567 | 0.633 | 0.391 | 0.4977 | **324** |
+E: \text{Average quarterly demand, year 5} = \frac{2,600}{4} = 650
+E: \text{Quarterly forecast} = 650 \times \text{Average seasonal factor}
+
+## 8 M 2 3 Method selection
+Q: What criteria are used to select a time-series method and its parameters?
+A:
+- Minimize bias (CFE).
+- Minimize MAPE, MAD or MSE.
+- Maximize r².
+- Meet managerial expectations of changes in the demand components.
+- Minimize forecast errors in recent periods.
+A: A holdout sample tests the model on data not used to build it. Small n or large α suits dynamic demand; large n or small α suits stable demand.
+
+## 8 M 2 3 Forecasting process
+Q: Explain the steps of a typical monthly forecasting process.
+A:
+- **1. Adjust the history file:** add actual demand and review forecast accuracy.
+- **2. Prepare initial forecasts** with the chosen models.
+- **3. Hold consensus meetings and collaborate** with marketing, sales, supply chain, finance and key customers.
+- **4. Revise the forecasts** using the inputs.
+- **5. Review by the operating committee.**
+- **6. Finalize and communicate** the forecasts to all users.
+
+## 8 M 4 3 Principles
+Q: State the principles of a good forecasting process.
+A:
+- Better processes yield better forecasts.
+- Better forecasts give better customer service, lower cost and better relationships.
+- The forecast must make sense against the big picture.
+- Accuracy improves by reducing forecast error; bias is the worst error, so aim for zero bias.
+- Forecast at aggregate levels wherever possible.
+- Collaboration and communication matter more than the most advanced technique.
+
+## 6 M 2 3 Using multiple techniques
+Q: Explain combination forecasting, judgmental adjustment and focus forecasting.
+A:
+- **Combination forecast:** average of independent forecasts from different methods, sources or data; often better than the best single method (e.g. 100 and 120 give 110 with equal weights).
+- **Judgmental adjustment:** changing quantitative forecasts using recent performance or contextual information.
+- **Focus forecasting:** pick the technique with the least error on the latest period and use it for the next; the method may change item by item.
+
+## 6 M 4 3 Factors
+Q: Examine the factors that affect demand.
+A:
+- **External:** economy (business cycle), competitors' actions, consumer tastes, weather, government policy; leading, coincident and lagging indicators help anticipate turning points.
+- **Internal:** product or service design, price, advertising and promotion, packaging, salesforce incentives, market expansion.
+- **Management of demand:** complementary products, promotional pricing, reservations and backlogs can smooth demand.
+
+## 8 M 3 3 Exponential smoothing (manual 13.3)
+Q: Weekly service calls were 24, 32, 36, 23 and 25. Using α = 0.20 and an initial forecast of 24, forecast week 6.
+A:
+| **After week** | **1** | **2** | **3** | **4** | **5** |
+| Demand | 24 | 32 | 36 | 23 | 25 |
+| Next forecast | 24.0 | 25.6 | 27.7 | 26.7 | 26.4 |
+E: F_{t+1} = 0.20 D_t + 0.80 F_t
+A: **Week 6 forecast = 26 calls.**
+
+## 14 H 4 3 Comparing methods (manual 13.2)
+Q: Monthly sales (000) for January to December were 20, 24, 27, 31, 37, 47, 53, 62, 54, 36, 32, 29. Compare 3-month and 4-month simple moving averages over May to December using MAD, MSE and MAPE.
+A:
+| **Measure** | **3-month** | **4-month** |
+| MAD | 13.33 | 15.59 |
+| MSE | 213.56 | 267.21 |
+| MAPE (%) | 33.48 | 38.71 |
+| Forecast for next January | 32.3 | 37.8 |
+E: \text{Over 3 months:} \quad F_{t+1} = \frac{D_t + D_{t-1} + D_{t-2}}{3}
+E: \text{Over 4 months:} \quad F_{t+1} = \frac{D_t + D_{t-1} + D_{t-2} + D_{t-3}}{4}
+A: **The 3-month average is better** on all three measures: it responds faster to the changing demand.
+
+## 12 H 4 3 Comparing methods (manual 13.4)
+Q: For the sales data above, compare a 3-month weighted moving average (weights 3/6, 2/6, 1/6, latest first) with exponential smoothing (α = 0.6, initial forecast 22) over April to December.
+A:
+| **Measure** | **Weighted moving average** | **Exponential smoothing** |
+| MAD | 11.04 | 10.34 |
+| MSE | 147.09 | 128.03 |
+| MAPE (%) | 27.84 | 25.85 |
+| Forecast for next January | 31.2 | 32.1 |
+E: \text{Weighted:} \quad F_{t+1} = \frac{3D_t + 2D_{t-1} + D_{t-2}}{6}
+E: \text{Smoothing:} \quad F_{t+1} = 0.6 D_t + 0.4 F_t
+A: **Exponential smoothing is better** on all three measures.
+
+## 10 M 3 3 Choosing alpha (manual 13.7)
+Q: Annual demand for years 1 to 5 was 45, 50, 52, 56 and 58. Compare exponential smoothing with α = 0.6 and α = 0.9, initial forecast 45, using MAD over years 3 to 5.
+A:
+| **Year** | **Demand** | **F (α = 0.6)** | **F (α = 0.9)** |
+| 1 | 45 | 45 | 45 |
+| 2 | 50 | 45 | 45 |
+| 3 | 52 | 48.00 | 49.50 |
+| 4 | 56 | 50.40 | 51.75 |
+| 5 | 58 | 53.76 | 55.58 |
+| 6 | | 56.30 | 57.76 |
+E: F_{t+1} = \alpha D_t + (1 - \alpha)F_t
+A: MAD = 4.61 for α = 0.6 and 3.06 for α = 0.9. **Use α = 0.9**: demand has a steady upward trend.

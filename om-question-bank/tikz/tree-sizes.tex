@@ -1,0 +1,44 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.8pt,
+  d/.style={draw=black!70,fill=orange!25,minimum size=6mm,inner sep=1pt,font=\footnotesize},
+  c/.style={draw=black!70,fill=cyan!20,circle,minimum size=6mm,inner sep=0pt},
+  v/.style={font=\footnotesize\bfseries,below=1pt},
+  t/.style={font=\scriptsize,anchor=south west,inner sep=2pt},
+  p/.style={font=\scriptsize,anchor=west}]
+% #1 start, #2 end of the slope, #3 end of the flat part, #4 label, #5 payoff
+\def\br#1#2#3#4#5{\draw[draw=black!55] (#1) -- (#2) -- (#3); \node[t] at (#2) {#4}; \node[p] at (#3) {#5};}
+% decision node 1
+\node[d] (n1) at (0,0) {1};
+\node[c] (s) at (2.6,4.2) {};  \node[c] (m) at (2.6,0) {};  \node[c] (l) at (2.6,-4.2) {};
+\draw[draw=black!55] (n1) -- (s) node[midway,sloped,above,font=\scriptsize] {Small};
+\draw[draw=black!55] (n1) -- (m) node[midway,above,font=\scriptsize] {Medium};
+\draw[draw=black!55] (n1) -- (l) node[midway,sloped,below,font=\scriptsize] {Large};
+\node[v] at (s.south) {\$78.25}; \node[v] at (m.south) {\$102.25}; \node[v] at (l.south) {\$112.00};
+% small
+\br{s}{4.0,5.5}{12.4,5.5}{Low [0.25]}{\$18}
+\node[d] (a) at (6.2,4.3) {}; \draw[draw=black!55] (s) -- (a) node[midway,above,font=\scriptsize] {Average [0.40]};
+\node[d] (h) at (6.2,2.6) {}; \draw[draw=black!55] (s) -- (h) node[midway,sloped,below,font=\scriptsize] {High [0.35]};
+\node[v] at (a.south) {\$75}; \node[v] at (h.south) {\$125};
+\br{a}{7.4,4.8}{12.4,4.8}{Stay small}{\$75}
+\br{a}{7.4,4.0}{12.4,4.0}{Expand to medium}{\$60}
+\br{h}{7.4,3.3}{12.4,3.3}{Stay small}{\$75}
+\br{h}{7.4,2.6}{12.4,2.6}{Expand to medium}{\$60}
+\br{h}{7.4,1.9}{12.4,1.9}{Expand to large}{\$125}
+% medium
+\br{m}{4.0,1.2}{12.4,1.2}{Low [0.25]}{$-$\$25}
+\br{m}{4.0,0.4}{12.4,0.4}{Average [0.40]}{\$140}
+\node[d] (mh) at (6.2,-0.9) {}; \draw[draw=black!55] (m) -- (mh) node[midway,sloped,below,font=\scriptsize] {High [0.35]};
+\node[v] at (mh.south) {\$150};
+\br{mh}{7.4,-0.5}{12.4,-0.5}{Stay medium}{\$150}
+\br{mh}{7.4,-1.4}{12.4,-1.4}{Expand to large}{\$145}
+% large
+\br{l}{4.0,-3.1}{12.4,-3.1}{Low [0.25]}{$-$\$60}
+\br{l}{4.0,-4.2}{12.4,-4.2}{Average [0.40]}{\$125}
+\br{l}{4.0,-5.3}{12.4,-5.3}{High [0.35]}{\$220}
+\node[font=\scriptsize] at (6.5,-6.0) {Payoffs and expected values in \$000; squares are decisions, circles are chance events};
+\end{tikzpicture}
+\end{document}

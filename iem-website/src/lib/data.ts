@@ -2033,6 +2033,41 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
           size: "1.5 MB",
           hidden: true,
         },
+        {
+          // Hidden: unlocked by clicking "Contact" in the footer.
+          label: "Course Question Bank — Unit I: Using Operations to Compete",
+          file: "/notes/sem5/operations-management/question-bank-unit-1.pdf",
+          size: "1.1 MB",
+          hidden: true,
+        },
+        {
+          // Hidden: unlocked by clicking "Contact" in the footer.
+          label: "Course Question Bank — Unit II: Process Strategy and Planning Capacity",
+          file: "/notes/sem5/operations-management/question-bank-unit-2.pdf",
+          size: "1.3 MB",
+          hidden: true,
+        },
+        {
+          // Hidden: unlocked by clicking "Contact" in the footer.
+          label: "Course Question Bank — Unit III: Forecasting Demand",
+          file: "/notes/sem5/operations-management/question-bank-unit-3.pdf",
+          size: "691 KB",
+          hidden: true,
+        },
+        {
+          // Hidden: unlocked by clicking "Contact" in the footer.
+          label: "Course Question Bank — Unit IV: Managing Process Constraints and Planning Resources",
+          file: "/notes/sem5/operations-management/question-bank-unit-4.pdf",
+          size: "1.3 MB",
+          hidden: true,
+        },
+        {
+          // Hidden: unlocked by clicking "Contact" in the footer.
+          label: "Course Question Bank — Unit V: Planning and Scheduling Operations",
+          file: "/notes/sem5/operations-management/question-bank-unit-5.pdf",
+          size: "923 KB",
+          hidden: true,
+        },
       ],
     },
     {

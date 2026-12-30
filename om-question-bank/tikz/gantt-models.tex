@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{tikzpicture}[x=0.16cm,y=1cm,line width=0.6pt]
+% #1 row height, #2 start, #3 end, #4 job
+\def\bar#1#2#3#4{\draw[fill=cyan!25] (#2,#1-.32) rectangle (#3,#1+.32); \node[font=\footnotesize\bfseries] at ({(#2+#3)/2},#1) {#4};}
+\foreach \t in {0,10,...,90} {\draw[gray!35] (\t,-.55) -- (\t,1.55); \node[font=\scriptsize] at (\t,-.8) {\t};}
+\node[anchor=east,font=\footnotesize] at (0,1) {Fabrication};
+\node[anchor=east,font=\footnotesize] at (0,0) {Assembly};
+\node[font=\footnotesize] at (90/2,-1.25) {Time (hours)};
+\bar{1}{0}{6}{C}\bar{1}{6}{30}{B}\bar{1}{30}{48}{D}\bar{1}{48}{60}{A}
+\bar{0}{6}{18}{C}\bar{0}{30}{60}{B}\bar{0}{60}{75}{D}\bar{0}{75}{83}{A}
+\end{tikzpicture}
+\end{document}

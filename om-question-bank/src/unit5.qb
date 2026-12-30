@@ -1,0 +1,346 @@
+@UNIT V | Planning and Scheduling Operations
+
+@PART A
+
+## 1 L 1 5 OPS
+Q: The process of making sure that demand and supply plans are in balance, from the aggregate level down to short-term schedules, is ___________.
+A: Operations planning and scheduling
+
+## 2 L 1 5 S&OP
+Q: What is a sales and operations plan (S&OP)?
+A: A time-phased plan of future aggregate resource levels (production rates, workforce, inventory) so that supply is in balance with demand and consistent with capacity constraints.
+
+## 1 M 2 5 Aggregate plans
+Q: A sales and operations plan for a service firm, centred on staffing, is called a ___________ plan.
+A: Staffing
+
+## 1 M 2 5 Aggregate plans
+Q: A sales and operations plan of a manufacturer, centred on production rates and inventory, is called a ___________ plan.
+A: Production
+
+## 2 L 1 5 Aggregation
+Q: Along which three dimensions is aggregation performed?
+A: Product (or service) families, workforce and time.
+
+## 1 L 1 5 Business plan
+Q: A projected statement of income, costs and profits for a for-profit firm is its ___________ plan.
+A: Business
+
+## 2 L 1 5 Supply options
+Q: List any four supply options used in sales and operations planning.
+A: Anticipation inventory, workforce adjustment (hiring and layoffs), overtime and undertime, part-time workers, subcontractors and vacation schedules.
+
+## 1 L 1 5 Anticipation inventory
+Q: Inventory built during low-demand periods to be used during peak periods is called ___________ inventory.
+A: Anticipation
+
+## 2 M 2 5 Undertime
+Q: What is undertime? Differentiate paid and unpaid undertime.
+A: Undertime is when employees do not have enough work for regular time. Paid undertime keeps them on full pay; unpaid undertime pays only for hours worked.
+
+## 1 M 2 5 Strategies
+Q: The strategy of hiring and laying off employees to match the demand forecast is the ___________ strategy.
+A: Chase
+
+## 1 M 2 5 Strategies
+Q: The strategy of keeping the workforce constant and varying its utilization is the ___________ strategy.
+A: Level
+
+## 1 L 2 5 Strategies
+Q: A strategy that considers the full range of supply options is a ___________ strategy.
+A: Mixed
+
+## 2 L 1 5 Planning costs
+Q: List the costs considered in sales and operations planning.
+A: Regular time, overtime, hiring and layoff, inventory holding, and backorder and stockout costs.
+
+## 1 L 1 5 Scheduling
+Q: The last step of operations planning and scheduling, which takes it from planning to execution, is ___________.
+A: Scheduling
+
+## 2 L 1 5 Gantt chart
+Q: Name the two basic forms of the Gantt chart.
+A: Job (activity) progress chart and workstation chart.
+
+## 2 M 2 5 Workforce scheduling
+Q: Differentiate a rotating schedule from a fixed schedule.
+A: A rotating schedule moves employees through a series of workdays or hours so all share weekends and shifts; a fixed schedule keeps the same days and hours each week.
+
+## 1 L 1 5 Workforce scheduling
+Q: A schedule that determines when employees work is a ___________ schedule.
+A: Workforce
+
+## 1 L 1 5 Sequencing
+Q: Determining the order in which jobs or customers are processed at a workstation is called ___________.
+A: Sequencing
+
+## 1 L 1 5 FCFS
+Q: The "most democratic" priority sequencing rule is ___________.
+A: First-come, first-served (FCFS)
+
+## 1 L 1 5 EDD
+Q: The rule that processes next the job due soonest is ___________.
+A: Earliest due date (EDD)
+
+## 2 M 1 5 Flow time
+Q: Define flow time.
+A: The time a job spends in the system: waiting, processing with setups, movement and delays.
+E: \text{Flow time} = \text{Finish time} + \text{Time since the job arrived}
+
+## 2 M 1 5 Past due
+Q: What is the "past due" measure?
+A: The amount of time by which a job misses its due date (tardiness), or the percentage of jobs that miss their due dates.
+
+## 1 M 1 5 Expediting
+Q: Completing a job sooner than would otherwise be done is called ___________.
+A: Expediting
+
+## 1 M 1 5 SPT
+Q: The sequencing rule that generally minimizes average flow time at a single workstation is ___________.
+A: Shortest processing time (SPT)
+
+## 1 M 1 5 Johnson
+Q: The rule that minimizes makespan for jobs processed on two workstations in the same order is ___________ rule.
+A: Johnson's
+
+## 2 M 1 5 Critical ratio
+Q: How is the critical ratio calculated and used?
+E: CR = \frac{\text{Due date} - \text{Today's date}}{\text{Total shop time remaining}}
+A: The job with the lowest CR is done first; CR < 1 means it is behind schedule.
+
+## 1 M 1 5 Software
+Q: Computerized systems that optimize resources across the supply chain and align daily operations with strategic goals are called ___________ systems.
+A: Advanced planning and scheduling (APS)
+
+@PART B
+
+## 8 M 2 5 OPS
+Q: Why is operations planning and scheduling important across the organization and supply chain?
+A: It balances demand with supply from aggregate to short-term level and lies at the core of supply chain integration.
+- Needs inputs from all functions: marketing (demand), accounting (cost and financial data).
+- Affects every function: hiring and training (HR), cash flows (finance), overtime and vacations (department managers).
+- Schedules are needed in services and manufacturing; they trigger billing, training and cash requirements.
+- Good scheduling lowers cost and improves responsiveness up and down the supply chain.
+
+## 10 M 2 5 Relationship of plans
+Q: With a block diagram, show the relationship of operations plans and schedules to other plans.
+A:
+F: fig-15-1 | 330 | Relationship of sales and operations plans to other plans (textbook Fig. 15.1)
+A: The business plan sets direction and budgets; the S&OP translates it into aggregate production, staffing and inventory; resource planning details products and resources; scheduling allocates them day to day.
+
+## 6 M 2 5 Aggregation
+Q: Explain the need for aggregation and the three dimensions along which it is done.
+A: Aggregation lets management set a general course of action without getting lost in detail, and aggregate forecasts are more accurate.
+- **Product families:** items with similar demand, process, workforce and materials (mountain and road bikes).
+- **Workforce:** grouped by flexibility; cross-trained workers form one group.
+- **Time:** horizon of about a year, adjusted monthly or quarterly to avoid disruptive changes.
+
+## 8 M 2 5 Inputs
+Q: List the information inputs to sales and operations planning from each functional area.
+A:
+F: fig-15-2 | 380 | Managerial inputs from functional areas (textbook Fig. 15.2)
+
+## 10 M 2 5 Supply options
+Q: Discuss the supply options available to a manager in sales and operations planning.
+A:
+- **Anticipation inventory:** absorbs seasonal demand or uneven supply; costly to hold, unsuitable for customized items.
+- **Workforce adjustment:** hiring and layoffs; suits unskilled labour with a large pool; training capacity limits it.
+- **Overtime and undertime:** overtime (about 150% of wage) avoids new benefits but can hurt quality; undertime can be paid or unpaid.
+- **Part-time workers:** paid only for time worked, usually without benefits.
+- **Subcontracting:** covers short-term peaks.
+- **Vacation schedules:** shut down or encourage leave in slack periods.
+
+## 8 M 4 5 Strategies
+Q: Compare the chase, level and mixed strategies.
+A:
+| **Aspect** | **Chase** | **Level** | **Mixed** |
+| Workforce | Changes with demand | Constant | Moderately adjusted |
+| Tools | Hiring, layoffs | Overtime, undertime, vacations | All options, including inventory, part-time, subcontracting, backorders |
+| Merit | No inventory, overtime or undertime | Stable workforce, quality | Usually lowest cost |
+| Drawback | Adjustment cost, alienation, lost productivity | Undertime or overtime cost and strain | More complex to plan |
+
+## 6 M 2 5 S&OP process
+Q: Explain sales and operations planning as a process.
+A: It is a dynamic, cross-functional decision-making process repeated each month.
+- Gather data.
+- Plan demand (authorized forecast).
+- Update S&OP spreadsheets.
+- Hold consensus meetings among functions.
+- Present to the executive meeting for a decision.
+- Finalize and communicate the plan.
+F: fig-15-sop | 260 | Sales and operations planning process (textbook)
+
+## 16 H 3 5 Chase and level
+Q: A distribution centre needs 6, 12, 18, 15, 13 and 14 part-time stockpickers over six two-month periods; 10 are employed. Regular wage is $2,000 per period, overtime 150% (maximum 20%), hiring $1,000, layoff $500; no more than 10 hires a period, no backorders. Cost the chase strategy and a level strategy with minimum undertime (unpaid).
+A: **Chase strategy:** workforce = demand (6, 12, 18, 15, 13, 14).
+E: \text{Regular time} = 78 \times 2,000 = \$156,000
+E: \text{Hiring} = 13 \times 1,000 = \$13,000, \quad \text{Layoffs} = 9 \times 500 = \$4,500
+E: \mathbf{\text{Total} = \$173,500}
+F: fig-15-5 | 392 | Spreadsheet for the chase strategy (textbook Fig. 15.5)
+A: **Level strategy:** the peak of 18 must be met with at most 20% overtime.
+E: 1.2w = 18 \Rightarrow w = \frac{18}{1.2} = 15 \text{ employees}
+A: Hire 5 at once.
+F: fig-15-6 | 392 | Spreadsheet for the level strategy (textbook Fig. 15.6)
+A: **The level plan costs $164,000, saving $9,500.**
+
+## 12 H 3 5 Production plan
+Q: Quarterly demand is 3,000, 4,500, 6,000 and 4,500 units. A worker makes 300 units a quarter and is paid $6,000 a quarter; 15 are employed. Hiring costs $1,000, layoff $1,500, holding $10 per unit per quarter on ending inventory. Compare level and chase plans.
+A: **Level:** 15 workers make 4,500 each quarter. Ending inventory: 1,500, 1,500, 0, 0.
+E: \text{Wages} = 15 \times 4 \times 6,000 = \$360,000
+E: \text{Holding} = 3,000 \times 10 = \$30,000
+E: \mathbf{\text{Level plan} = \$390,000}
+A: **Chase:** workers 10, 15, 20, 15, with 5 layoffs in Q1 and Q4 and 5 hires in Q2 and Q3.
+E: \text{Layoffs} = 10 \times 1,500 = \$15,000, \quad \text{Hires} = 10 \times 1,000 = \$10,000
+E: \text{Wages} = 60 \times 6,000 = \$360,000
+E: \mathbf{\text{Chase plan} = \$385,000}
+A: The chase plan is cheaper by $5,000, but the level plan avoids workforce disruption.
+
+## 8 M 2 5 Gantt
+Q: Explain Gantt charts and their uses with examples.
+A: A Gantt chart shows activities against a time scale to monitor work progress and view workstation load.
+- **Progress chart:** current status of each job against its schedule (e.g. orders for three car makers against the current date).
+- **Workstation chart:** load and idle time of each station (e.g. surgeries in operating rooms A, B and C).
+F: fig-15-7 | 360 | Gantt progress chart for an auto parts company (textbook Fig. 15.7)
+F: fig-15-8 | 392 | Gantt workstation chart for hospital operating rooms (textbook Fig. 15.8)
+A: Uses: spotting delays, finding slots for emergency work and rescheduling.
+
+## 8 M 2 5 Workforce scheduling
+Q: What is workforce scheduling? Explain the constraints involved.
+A: It determines the on-duty and off-duty periods of each employee so that capacity meets expected load (nurses, pilots, police).
+A: **Technical constraints:** staffing plan resources and operating requirements, e.g. minimum crew on duty.
+A: **Legal and behavioural constraints:** consecutive days off, maximum consecutive workdays, vacations, holidays, shift rotation, employee preferences.
+A: Rotating schedules share undesirable shifts; fixed schedules give stability.
+
+## 16 H 3 5 Days off
+Q: A parcel service needs 6, 4, 8, 9, 10, 3 and 2 employees Monday to Sunday. Develop a schedule giving two consecutive days off with minimum slack (prefer Saturday-Sunday in ties).
+A: **Method:** give the next employee the pair of consecutive days with the lowest remaining requirement (the pair whose highest value is lowest, then lowest total), subtract 1 from the days worked and repeat.
+A:
+| **Employee** | **M** | **T** | **W** | **Th** | **F** | **S** | **Su** | **Days off** |
+| 1, 2, 3 | X | X | X | X | X | - | - | S-Su |
+| 4 | - | - | X | X | X | X | X | M-T |
+| 5 | X | X | X | X | X | - | - | S-Su |
+| 6 | - | - | X | X | X | X | X | M-T |
+| 7, 8 | X | X | X | X | X | - | - | S-Su |
+| 9 | - | X | X | X | X | X | - | Su-M |
+| 10 | X | X | X | X | X | - | - | S-Su |
+| Capacity | 7 | 8 | 10 | 10 | 10 | 3 | 2 | |
+| Required | 6 | 4 | 8 | 9 | 10 | 3 | 2 | |
+| Slack | 1 | 4 | 2 | 1 | 0 | 0 | 0 | |
+A: **Ten employees** are needed (set by Friday), with 8 employee-days of slack.
+
+## 16 H 4 5 Sequencing
+Q: A consulting firm has five jobs. Days since arrival, processing days and days until due are: A (15, 25, 29), B (12, 16, 27), C (5, 14, 68), D (10, 10, 48), E (0, 12, 80). Schedule by FCFS, EDD and SPT and compare average flow time and days past due.
+E: \text{Average flow time} = \frac{\text{Sum of flow times}}{\text{Number of jobs}}
+E: \text{Average days past due} = \frac{\text{Sum of days past due}}{\text{Number of jobs}}
+
+A: **FCFS (A-B-D-C-E)**
+| **Job** | **Finish** | **Due** | **Past due** | **Flow time** |
+| A | 25 | 29 | 0 | 40 |
+| B | 41 | 27 | 14 | 53 |
+| D | 51 | 48 | 3 | 61 |
+| C | 65 | 68 | 0 | 70 |
+| E | 77 | 80 | 0 | 77 |
+A: **EDD (B-A-D-C-E)**
+| **Job** | **Finish** | **Due** | **Past due** | **Flow time** |
+| B | 16 | 27 | 0 | 28 |
+| A | 41 | 29 | 12 | 56 |
+| D | 51 | 48 | 3 | 61 |
+| C | 65 | 68 | 0 | 70 |
+| E | 77 | 80 | 0 | 77 |
+A: **SPT (D-E-C-B-A)**
+| **Job** | **Finish** | **Due** | **Past due** | **Flow time** |
+| D | 10 | 48 | 0 | 20 |
+| E | 22 | 80 | 0 | 22 |
+| C | 36 | 68 | 0 | 41 |
+| B | 52 | 27 | 25 | 64 |
+| A | 77 | 29 | 48 | 92 |
+A:
+| **Rule** | **Average flow time** | **Average days past due** |
+| FCFS | 60.2 | 3.4 |
+| EDD | 58.4 | 3.0 |
+| SPT | 47.8 | 14.6 |
+E: \text{FCFS average flow time} = \frac{40 + 53 + 61 + 70 + 77}{5} = 60.2 \text{ days}
+A: **SPT** gives the lowest flow time; **EDD** performs best on past due.
+
+## 12 H 3 5 Johnson's rule
+Q: Five jobs pass through machine 1 then machine 2. Times in hours (M1, M2): P (5, 3), Q (2, 6), R (7, 8), S (9, 4), T (6, 7). Sequence them to minimize makespan and find machine idle times.
+A: **Johnson's rule:** take the shortest time; if on M1 schedule the job as early as possible, if on M2 as late as possible; delete it and repeat.
+A: **Sequence: Q - T - R - S - P**
+| **Job** | **M1 start-finish** | **M2 start-finish** |
+| Q | 0-2 | 2-8 |
+| T | 2-8 | 8-15 |
+| R | 8-15 | 15-23 |
+| S | 15-24 | 24-28 |
+| P | 24-29 | 29-32 |
+F: gantt-five-jobs | 392 | Gantt chart for the sequence Q - T - R - S - P
+A: **Makespan 32 hours.** Idle: M1 3 hours (end), M2 4 hours (2 at start, 1 before S, 1 before P).
+
+## 8 M 3 5 Critical ratio
+Q: Today is day 0. Jobs (due day, shop time remaining): W (7, 5), X (10, 8), Y (6, 2), Z (9, 9). Sequence by critical ratio and by EDD.
+A:
+| **Job** | **Due** | **Time remaining** | **CR** |
+| W | 7 | 5 | 1.40 |
+| X | 10 | 8 | 1.25 |
+| Y | 6 | 2 | 3.00 |
+| Z | 9 | 9 | 1.00 |
+E: CR = \frac{\text{Due date} - \text{Today}}{\text{Shop time remaining}}
+A: **CR sequence: Z - X - W - Y** (lowest ratio first).
+A: **EDD sequence: Y - W - Z - X.**
+A: CR considers the work left as well as the due date and is updated as time passes.
+
+## 8 M 2 5 Priority rules
+Q: Explain the priority sequencing rules and performance measures used in scheduling.
+A: **Rules:** FCFS (fair, in order of arrival); EDD (earliest due date, limits lateness); SPT (shortest processing time, minimizes average flow time and WIP but long jobs wait); CR (lowest ratio first); slack per remaining operation (lowest first).
+A: **Measures:** flow time, past due (amount or percentage), makespan, work-in-process inventory and utilization.
+A: Single-dimension rules (FCFS, EDD, SPT) use one job attribute; multiple-dimension rules (CR, S/RO) use more.
+
+## 6 M 2 5 Software
+Q: Explain the role of software support in scheduling.
+A:
+- Workforce scheduling software handles breaks, shift start times and days off for round-the-clock operations and minimizes expected over- and under-staffing cost.
+- Sequencing software manages jobs and links customers and suppliers.
+- Advanced planning and scheduling (APS) systems optimize resources across the supply chain and align daily work with strategy; fast rescheduling is a competitive edge.
+
+## 16 H 4 5 Aggregate planning (manual 14.1)
+Q: A road department needs 6,000, 12,000, 19,000 and 9,000 labour-hours in four quarters. An employee gives 500 regular hours a quarter and up to 100 overtime hours. Wage $6,000 a quarter, overtime $18 an hour, hiring $3,000, layoff $2,000; 11 are employed. Cost (a) a level plan, (b) a chase plan and (c) a cheaper mixed plan.
+A: **(a) Level plan**
+E: w = \frac{19,000}{500 + 100} = 31.67 \Rightarrow 32 \text{ workers (21 hires)}
+A: Wages 768,000 + overtime (3,000 h at $18) 54,000 + hiring 63,000:
+E: 768,000 + 54,000 + 63,000 = \mathbf{\$885,000}
+A: **(b) Chase plan:** workforce 12, 24, 38, 18; 27 hires, 20 layoffs.
+E: 552,000 + 81,000 + 40,000 = \mathbf{\$673,000}
+A: **(c) Mixed:** workforce 12, 24, 32, 18; 21 hires, 14 layoffs, 3,000 h overtime in quarter 3.
+E: \text{Wages} = 86 \times 6,000 = \$516,000
+E: 516,000 + 63,000 + 28,000 + 54,000 = \mathbf{\$661,000}
+A: (wages + hiring + layoff + overtime) **This is the cheapest plan.**
+
+## 10 H 3 5 Johnson's rule (manual J.6)
+Q: Six orders are deburred and then heat treated. Days (debur, heat): 1 (2, 6), 2 (3, 5), 3 (7, 4), 4 (3, 8), 5 (1, 5), 6 (8, 2). Sequence them to minimize makespan.
+A: **Sequence: 5 - 1 - 2 - 4 - 3 - 6**
+| **Job** | **5** | **1** | **2** | **4** | **3** | **6** |
+| Debur finish | 1 | 3 | 6 | 9 | 16 | 24 |
+| Heat finish | 6 | 12 | 17 | 25 | 29 | 31 |
+F: gantt-orders | 392 | Gantt chart for the sequence 5 - 1 - 2 - 4 - 3 - 6
+
+A: **All orders can be shipped in 31 days.**
+
+## 8 M 3 5 Johnson's rule (manual J.9)
+Q: Four models need fabrication then assembly (hours): A (12, 8), B (24, 30), C (6, 12), D (18, 15). Find the best sequence and makespan.
+A: **Sequence: C - B - D - A**
+| **Job** | **Fabrication** | **Assembly** |
+| C | 0-6 | 6-18 |
+| B | 6-30 | 30-60 |
+| D | 30-48 | 60-75 |
+| A | 48-60 | 75-83 |
+F: gantt-models | 392 | Gantt chart for the sequence C - B - D - A
+
+A: **Makespan = 83 hours.**
+
+## 14 H 4 5 Sequencing (manual J.8)
+Q: Eight jobs have processing times (days) 1.25, 2.75, 2.5, 3, 2.5, 1.75, 2.25, 2 and due dates (days) 6, 5, 7, 6, 5, 8, 7, 5. Compare FCFS, SPT and EDD on past-due performance.
+A:
+| **Rule** | **Sequence** | **Jobs past due (%)** | **Average past due (days)** | **Maximum past due (days)** |
+| FCFS | 1-2-3-4-5-6-7-8 | 62.5 | 4.78 | 13.00 |
+| SPT | 1-6-8-7-3-5-2-4 | 62.5 | 4.03 | 12.00 |
+| EDD | 2-5-8-1-4-3-7-6 | 87.5 | 4.59 | 10.00 |
+A: **SPT** gives the lowest average past due; **EDD** gives the smallest maximum lateness.

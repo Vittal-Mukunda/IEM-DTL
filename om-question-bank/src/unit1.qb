@@ -1,0 +1,397 @@
+@UNIT I | Using Operations to Compete
+
+@PART A
+
+## 1 L 1 1 Definition of OM
+Q: The systematic design, direction and control of processes that transform inputs into services and products is called ___________.
+A: Operations management
+
+## 1 L 1 1 Process
+Q: Any activity or group of activities that takes one or more inputs, transforms them and provides one or more outputs for its customers is a ___________.
+A: Process
+
+## 1 L 1 1 Process
+Q: A group of resources performing all or part of one or more processes is called an ___________.
+A: Operation
+
+## 1 L 1 1 Supply chain
+Q: The synchronization of a firm's processes with those of its suppliers and customers is called ___________.
+A: Supply chain management
+
+## 1 L 1 1 Functions
+Q: Name the three mainline functions of any business.
+A: Operations, Marketing and Finance.
+
+## 2 L 1 1 Process view
+Q: What is a nested process?
+A: The concept of a process within a process: a process can be broken into subprocesses, which can be broken down further into still more subprocesses.
+
+## 2 L 2 1 Customers and suppliers
+Q: Differentiate between internal and external customers.
+A: External customers are end users or intermediaries who buy the firm's finished services or products. Internal customers are employees or processes that rely on inputs from other employees or processes to do their work.
+
+## 2 L 2 1 Service vs manufacturing
+Q: State the two key differences between service and manufacturing processes.
+A: (i) The nature of the output (tangible product vs intangible, perishable service) and (ii) the degree of customer contact.
+
+## 1 L 1 1 Supply chain view
+Q: A set of activities that delivers value to external customers is called a ___________ process.
+A: Core
+
+## 2 L 1 1 Core processes
+Q: List the four core processes of a firm.
+A: Supplier relationship, new service/product development, order fulfillment, and customer relationship processes.
+
+## 1 L 1 1 Support processes
+Q: Budgeting, recruiting and scheduling are examples of ___________ processes.
+A: Support
+
+## 1 L 2 1 Supply chain processes
+Q: Packing incoming shipments so that they can be sorted economically at an intermediate warehouse for outgoing shipment to the final destination is called ___________.
+A: Cross-docking
+
+## 2 L 1 1 Operations strategy
+Q: What is operations strategy?
+A: The means by which operations implements corporate strategy and helps to build a customer-driven firm.
+
+## 2 L 1 1 Corporate strategy
+Q: List the four considerations in developing a corporate strategy.
+A: Environmental scanning, developing core competencies, developing core processes and developing global strategies.
+
+## 1 L 2 1 Global strategies
+Q: Collaborative effort, joint venture and technology licensing are forms of ___________.
+A: Strategic alliance
+
+## 2 L 2 1 Market analysis
+Q: What are the two steps of market analysis?
+A: Market segmentation (identifying groups of customers with enough in common) and needs assessment (identifying the needs of each segment and how well competitors address them).
+
+## 2 M 2 1 Priorities
+Q: Distinguish between competitive priorities and competitive capabilities.
+A: Competitive priorities are the critical operational dimensions a process or supply chain must possess to satisfy customers, now and in the future. Competitive capabilities are the cost, quality, time and flexibility dimensions it actually possesses and can deliver.
+
+## 2 L 1 1 Priorities
+Q: Name the four groups into which the nine competitive priorities fall.
+A: Cost, Quality, Time and Flexibility.
+
+## 2 M 2 1 Order winners
+Q: Differentiate between an order winner and an order qualifier.
+A: An order winner is a criterion customers use to differentiate one firm's service or product from another's. An order qualifier is the minimal level of performance on a criterion required to be considered at all in a market segment.
+
+## 1 M 2 1 Priorities
+Q: Zara's ability to design and distribute new fashions rapidly demonstrates the competitive priority of ___________.
+A: Development speed
+
+## 1 L 1 1 Productivity
+Q: The value of outputs produced divided by the values of the input resources used is called ___________.
+A: Productivity
+
+## 2 M 3 1 Productivity
+Q: Three employees process 600 insurance policies in a week, working 8 hours per day for 5 days. Calculate labour productivity.
+E: \text{Labour productivity} = \frac{\text{Output}}{\text{Labour hours}} = \frac{600}{3 \times 40} = \mathbf{5 \text{ policies per hour}}
+
+## 1 L 2 1 Trends
+Q: The Fourth Industrial Revolution integrates technologies such as IoT, ___________ and robotics into operations.
+A: Artificial intelligence (AI)
+
+## 1 L 1 1 Break-even
+Q: The volume at which total revenue equals total cost is called the ___________.
+A: Break-even quantity
+
+## 2 M 3 1 Break-even
+Q: A procedure is offered at Rs. 200 per patient. Fixed cost is Rs. 1,00,000 per year and variable cost Rs. 100 per patient. Find the break-even quantity.
+E: Q = \frac{F}{p - c} = \frac{1,00,000}{200 - 100} = \mathbf{1,000 \text{ patients}}
+
+## 1 L 1 1 Preference matrix
+Q: A table that allows a manager to rate an alternative against several weighted performance criteria is called a ___________.
+A: Preference matrix
+
+## 2 L 1 1 Decision theory
+Q: List the four decision rules used under uncertainty.
+A: Maximin, Maximax, Laplace and Minimax Regret.
+
+## 1 L 2 1 Decision theory
+Q: The decision rule that chooses the alternative that is the "best of the worst" is ___________.
+A: Maximin (the pessimist's rule)
+
+## 2 M 2 1 Decision tree
+Q: What is a decision tree? When is it used?
+A: A schematic model of the alternatives available to a decision maker and their possible consequences. It is used when decisions are made sequentially, that is, when today's best decision depends on tomorrow's decisions and chance events.
+
+## 2 M 2 1 Decision making
+Q: Name the three types of decision-making situations based on the knowledge of outcomes.
+A: Decision making under certainty, under risk (probabilities known) and under uncertainty (probabilities unknown).
+
+@PART B
+
+## 8 M 2 1 Definition of OM
+Q: Define operations management. Explain the process view of operations with a block diagram.
+A: **Operations management** is the systematic design, direction and control of processes that transform inputs into services and products for internal and external customers.
+F: fig-1-2 | 290 | Processes and operations: the process view (textbook Fig. 1.2)
+A: **Information on performance** (feedback) flows from outputs and customers back to the process.
+A: **Key terms**
+- **Process:** activities that take inputs, transform them and provide outputs to customers.
+- **Inputs:** human resources, capital, purchased materials and services, land and energy.
+- **Outputs:** services (often information) or tangible products.
+- **Customers and suppliers:** every process and person has both, internal or external.
+- **Operation:** a group of resources performing all or part of one or more processes.
+
+## 8 M 2 1 Functional areas
+Q: Explain the role of operations in an organization. How are operations, marketing and finance interrelated?
+A: Operations and supply chain management underlie all departments. Operations managers make key decisions that affect the success of the organization and operations is a route to top management (e.g. COO).
+- **Operations** translates material and service inputs into outputs.
+- **Marketing** generates sales of those outputs.
+- **Finance** acquires financial resources and capital for the inputs.
+- **Support functions** (accounting, information systems, human resources, engineering) provide essential information and services.
+F: fig-1-1 | 250 | Integration between the functional areas of a business (textbook Fig. 1.1)
+A: The functions are linked through processes and must be aligned to the same strategic intent. A firm competes not only through new products, marketing and finance, but also through its unique competencies in operations and core processes. How well the functions work together determines the effectiveness of the organization.
+
+## 8 M 2 1 Service vs manufacturing
+Q: With suitable examples, distinguish between manufacturing and service processes.
+A:
+| **Manufacturing process** | **Service process** |
+| Physical, durable output (car) | Intangible, perishable output (consultation) |
+| Output can be inventoried | Output cannot be inventoried |
+| Low customer contact | High customer contact |
+| Long response time | Short response time |
+| Capital intensive | Labour intensive |
+| Quality easily measured | Quality not easily measured |
+F: fig-1-3 | 300 | Continuum of characteristics of manufacturing and service processes (textbook Fig. 1.3)
+A: **Similarities:** at firm level, service providers also provide goods (restaurant meals) and manufacturers also provide services (computer support). Services can inventory inputs (hospital supplies), and some manufacturers do not inventory outputs (tailored suits).
+
+## 10 M 2 1 Supply chain view
+Q: Explain the supply chain view of an organization with its core and support processes.
+A: Most services and products are produced through a series of interrelated activities, each of which should add value; waste should be eliminated. The supply chain view shows that processes must add value for customers throughout the chain.
+A: **Core processes** (deliver value to external customers)
+- **Supplier relationship:** selects suppliers and manages the flow of services, materials and information into the firm.
+- **New service/product development:** designs and develops new offerings from customer specifications or market needs.
+- **Order fulfillment:** produces and delivers the service or product.
+- **Customer relationship (CRM):** identifies, attracts and builds relationships with customers and facilitates order placement.
+A: **Support processes** provide vital resources and inputs to the core processes: capital acquisition, budgeting, recruitment and hiring, evaluation and compensation, HR development, regulatory compliance, information systems, and enterprise and functional management.
+F: fig-1-4 | 392 | Supply chain linkages showing work and information flows (textbook Fig. 1.4)
+
+## 6 M 2 1 Supply chain processes
+Q: Explain any six supply chain business processes.
+A:
+- **Outsourcing:** exploring suppliers for the best option on price, quality, delivery, time and environmental issues.
+- **Warehousing:** receiving shipments, verifying quality, placing in inventory and reporting receipt.
+- **Sourcing:** selecting, certifying and evaluating suppliers and managing contracts.
+- **Customer service:** answering questions and resolving problems.
+- **Logistics:** selecting transport mode, scheduling inbound and outbound shipments, intermediate storage.
+- **Cross-docking:** re-sorting incoming shipments at an intermediate point for outgoing shipment without long storage.
+
+## 10 M 2 1 Operations strategy
+Q: Explain how a customer-driven operations strategy is developed, with a block diagram linking corporate strategy and operations decisions.
+A:
+F: fig-1-5 | 300 | Connection between corporate strategy and key operations decisions (textbook Fig. 1.5)
+A: Corporate strategy gives overall direction. Market analysis identifies what each segment wants. These set the competitive priorities for each process. Priorities are compared with current capabilities; where a gap exists, operations strategy decides how to redesign processes and supply chains to close it.
+
+## 8 M 2 1 Corporate strategy
+Q: Explain the four considerations involved in developing corporate strategy.
+A:
+- **Environmental scanning:** monitoring and adjusting to changes in the business environment for opportunities and threats (e.g. electric vehicles).
+- **Core competencies:** unique resources and strengths such as a trained flexible workforce, well-located facilities, market and financial know-how, and systems and technology.
+- **Core processes:** competencies should drive the customer relationship, new product development, order fulfillment and supplier relationship processes.
+- **Global strategies:** buying foreign parts and services, combating foreign competition or entering new markets, mainly through strategic alliances (collaboration, joint venture, licensing) and locating abroad.
+
+## 6 M 2 1 Market analysis
+Q: Explain market segmentation and needs assessment with examples.
+A: **Market segmentation** identifies groups of customers with enough in common to warrant a service or product designed for them, e.g. Gap adults vs Gap Kids.
+A: **Needs assessment** identifies the needs of each segment and how well competitors address them:
+- **Service or product needs:** price, quality, degree of customization.
+- **Delivery system needs:** convenience, courtesy, safety, accuracy, reliability, speed, dependability.
+- **Volume needs:** high or low volume and its variability and predictability.
+- **Other needs:** after-sale support, ability to invest in global markets, competent legal services.
+
+## 12 M 2 1 Competitive priorities
+Q: Identify and explain the nine competitive priorities used in operations strategy, with an example of each.
+A:
+| **Group** | **Priority** | **Definition** | **Example** |
+| Cost | 1. Low-cost operations | Deliver at the lowest possible cost | Costco |
+| Quality | 2. Top quality | Deliver an outstanding service or product | Ferrari |
+| Quality | 3. Consistent quality | Meet design specifications on a consistent basis | McDonald's |
+| Time | 4. Delivery speed | Fill a customer's order quickly | Dell |
+| Time | 5. On-time delivery | Meet delivery-time promises | UPS |
+| Time | 6. Development speed | Introduce a new service or product quickly | Li & Fung |
+| Flexibility | 7. Customization | Satisfy the unique needs of each customer | Ritz-Carlton |
+| Flexibility | 8. Variety | Handle a wide assortment efficiently | Amazon.com |
+| Flexibility | 9. Volume flexibility | Accelerate or decelerate output to handle demand swings | USPS |
+A: A consistent pattern of decisions that supports the chosen priorities builds organizational capabilities over time. Priorities are selected process by process and change as market conditions change.
+
+## 8 M 4 1 Order winners
+Q: Explain order winners and order qualifiers with suitable sketches and an airline example.
+A: **Order winner:** a criterion that differentiates one firm from another (price, quality, speed, flexibility, after-sale support, reputation). Sales rise steadily as performance on it improves.
+A: **Order qualifier:** the minimum performance needed to be considered. Sales are low until the threshold is reached; going far beyond it adds little. Meeting qualifiers does not win orders by itself.
+F: fig-1-6 | 380 | Order winners and order qualifiers (textbook Fig. 1.6)
+A: **Airline:** for first-class passengers the priorities are top quality and on-time delivery; for coach passengers they are low-cost operations, consistent quality and on-time delivery.
+
+## 6 M 3 1 Productivity
+Q: Student tuition is $150 per semester credit hour and the state adds $100 per credit hour. A typical 3-credit course has 50 students. Labour costs $4,000 per class, material $20 per student per class and overhead $25,000 per class. Find (a) the multifactor productivity and (b) labour productivity if instructors work 14 hours per week for 16 weeks per class.
+E: \text{Value of output} = 50 \times 3 \times (150 + 100) = \$37,500 \text{ per class}
+A: (a) Multifactor productivity
+E: \text{Value of inputs} = 4,000 + (20 \times 50) + 25,000 = \$30,000
+E: \text{Multifactor productivity} = \frac{\text{Output}}{\text{Inputs}} = \frac{37,500}{30,000} = \mathbf{1.25}
+A: (b) Labour productivity
+E: \text{Labour hours} = 14 \times 16 = 224 \text{ hours per class}
+E: \text{Labour productivity} = \frac{37,500}{224} = \mathbf{\$167.41 \text{ per hour}}
+
+## 6 M 3 1 Productivity
+Q: Employees worked 360 hours to produce 132 garments, of which 52 were seconds sold at $90 each. The other 80 were sold at $200 each. A team elsewhere makes 400 units sold at $10 each with costs of $400 labour, $1,000 materials and $300 overhead. Calculate (a) labour productivity of the garment process and (b) multifactor productivity of the second process.
+A: (a) Labour productivity of the garment process
+E: \text{Output value} = 52(90) + 80(200) = \$20,680
+E: \text{Labour productivity} = \frac{20,680}{360} = \mathbf{\$57.44 \text{ of sales per hour}}
+A: (b) Multifactor productivity of the second process
+E: \text{Multifactor productivity} = \frac{400 \times 10}{400 + 1,000 + 300} = \frac{4,000}{1,700} = \mathbf{2.35}
+
+## 8 M 2 1 Trends and challenges
+Q: Describe the new trends and challenges in operations management.
+A:
+- **Productivity improvement:** productivity (output value / input value) measures performance of economies, firms and processes; raising it is a continuing challenge.
+- **Global competition:** offshoring, strategic alliances, comparative cost advantage and foreign competitors in home markets.
+- **Ethical, workforce diversity and environmental issues:** honesty toward customers and suppliers, managing a diverse workforce, and sustainability of processes and supply chains.
+- **Technology (Industry 4.0):** IoT, AI, robotics and data analytics changing how processes are designed and controlled.
+
+## 8 M 3 1 Break-even
+Q: The owner of a small business has patented a washing device. Variable cost is $7 per unit and fixed cost $56,000 per year. (i) If the price is $25, how many units must be sold to break even? Solve algebraically and describe the graph. (ii) Forecast sales are 10,000 units if the price is cut to $15. What is the total contribution to profit?
+A: (i) Break-even quantity
+E: Q = \frac{F}{p - c} = \frac{56,000}{25 - 7} = 3,111.1 \Rightarrow \mathbf{3,112 \text{ units}}
+A: **Graph:** total revenue = 25Q and total cost = 56,000 + 7Q. They cross near (3,111, $77,778); the region to the left of the crossing is loss and to the right is profit.
+F: fig-a-7 | 210 | Graphic approach to break-even for the washing device (textbook Fig. A.7)
+A: (ii) Contribution and profit at 10,000 units
+E: \text{Contribution} = 10,000 \times (15 - 7) = \$80,000
+E: \text{Profit} = 80,000 - 56,000 = \mathbf{\$24,000}
+
+## 6 M 3 1 Make or buy
+Q: A fast-food manager can make salads in-house (fixed cost $12,000, variable cost $1.50 each) or buy them (fixed cost $2,400, $2.00 each). Expected sales are 25,000 salads a year. Find the break-even quantity and recommend.
+A: Set the total costs of the two options equal:
+E: 12,000 + 1.50Q = 2,400 + 2.00Q
+E: Q = \frac{12,000 - 2,400}{2.00 - 1.50} = \mathbf{19,200 \text{ salads}}
+A: Demand of 25,000 exceeds the break-even quantity, so **make in-house** (cost $49,500 against $52,400 to buy).
+F: fig-a-2 | 250 | Break-even analysis: Process 1 = make in-house, Process 2 = buy (textbook Fig. A.2)
+
+## 6 M 3 1 Preference matrix
+Q: A new product is rated (0 to 10) on: market potential (weight 30, score 8), unit profit margin (20, 10), operations compatibility (20, 6), competitive advantage (15, 10), investment requirement (10, 2) and project risk (5, 4). The threshold score is 800. Should it be pursued? State one limitation of the method.
+A:
+| **Criterion** | **Weight** | **Score** | **Weighted score** |
+| Market potential | 30 | 8 | 240 |
+| Unit profit margin | 20 | 10 | 200 |
+| Operations compatibility | 20 | 6 | 120 |
+| Competitive advantage | 15 | 10 | 150 |
+| Investment requirement | 10 | 2 | 20 |
+| Project risk | 5 | 4 | 20 |
+| **Total** | **100** | | **750** |
+A: 750 is below the threshold of 800, so **the product should not be pursued** as it stands.
+A: **Limitation:** a low score on one criterion can be hidden by high scores on others, and weights are subjective.
+
+## 10 M 3 1 Decision under uncertainty
+Q: Payoffs (in $000) for low and high demand are: Small facility 200, 270; Large facility 160, 800; Do nothing 0, 0. Find the best alternative under Maximin, Maximax, Laplace and Minimax Regret.
+A:
+| **Alternative** | **Low** | **High** | **Worst** | **Best** | **Average** |
+| Small | 200 | 270 | 200 | 270 | 235 |
+| Large | 160 | 800 | 160 | 800 | 480 |
+| Do nothing | 0 | 0 | 0 | 0 | 0 |
+A: **Maximin:** Small (200). **Maximax:** Large (800). **Laplace:** Large (480).
+A: **Regret table**
+| **Alternative** | **Low** | **High** | **Maximum regret** |
+| Small | 0 | 530 | 530 |
+| Large | 40 | 0 | 40 |
+| Do nothing | 200 | 800 | 800 |
+A: **Minimax Regret:** Large facility (40).
+
+## 6 M 3 1 Decision under risk
+Q: Using the payoffs above, the probability of low demand is 0.4 and of high demand 0.6. Which alternative has the highest expected value? What is the value of perfect information?
+E: EV(\text{Small}) = 0.4(200) + 0.6(270) = 242
+E: EV(\text{Large}) = 0.4(160) + 0.6(800) = 544
+E: EV(\text{Do nothing}) = 0
+A: **Choose the large facility: $544,000.**
+A: Value of perfect information (in $000):
+E: \text{Expected value with perfect information} = 0.4(200) + 0.6(800) = 560
+E: \text{Value of perfect information} = 560 - 544 = 16
+A: **The value of perfect information is $16,000.**
+
+## 14 H 4 1 Decision tree
+Q: A retailer must build a small or large facility. P(low demand) = 0.4, P(high) = 0.6. Small facility with high demand: do not expand ($223,000) or expand ($270,000). Small with low demand: $200,000. Large with low demand: do nothing ($40,000) or advertise; response is modest (0.3, $20,000) or sizable (0.7, $220,000). Large with high demand: $800,000. Draw the decision tree and choose.
+F: fig-a-5 | 392 | Decision tree for the retailer, payoffs in $000 (textbook Fig. A.5)
+A: **Roll back from right to left** (in $000)
+E: \text{Advertise (chance node)} = 0.3(20) + 0.7(220) = 160
+E: \text{Decision 3} = \max(40, 160) = 160 \quad \text{(advertise)}
+E: \text{Decision 2} = \max(223, 270) = 270 \quad \text{(expand)}
+E: EV(\text{Small facility}) = 0.4(200) + 0.6(270) = 242
+E: EV(\text{Large facility}) = 0.4(160) + 0.6(800) = 544
+A: **Build the large facility; expected payoff $544,000.** If demand turns out low, advertise.
+
+## 12 H 4 1 Decision tree
+Q: A manager can build a small, medium or large facility. P(low, average, high) = 0.25, 0.40, 0.35. Small: low $18,000; average $75,000 or expand to medium $60,000; high $75,000, expand to medium $60,000 or to large $125,000. Medium: low -$25,000; average $140,000; high $150,000 or expand to large $145,000. Large: low -$60,000; average $125,000; high $220,000. Draw the tree and decide.
+F: tree-sizes | 392 | Decision tree for the small, medium or large facility
+A: **Best choice at each second-stage decision** (in $000)
+E: \text{Small, average demand:} \quad \max(75, 60) = 75 \quad \text{(stay small)}
+E: \text{Small, high demand:} \quad \max(75, 60, 125) = 125 \quad \text{(expand to large)}
+E: \text{Medium, high demand:} \quad \max(150, 145) = 150 \quad \text{(stay medium)}
+A: **Expected values**
+E: EV(\text{Small}) = 0.25(18) + 0.40(75) + 0.35(125) = 78.25
+E: EV(\text{Medium}) = 0.25(-25) + 0.40(140) + 0.35(150) = 102.25
+E: EV(\text{Large}) = 0.25(-60) + 0.40(125) + 0.35(220) = 112.00
+A: **Build the large facility; expected payoff $112,000.**
+
+## 16 H 4 1 Decision under risk
+Q: A ski resort must decide between one or two lifts, each serving 250 skiers a day, over a 14-week season (7 days a week). Bad times (0.3): first lift 90% used. Normal (0.5): first 100%, second 50%. Good (0.2): first 100%, second 90%. Annualised installation: $50,000 for one lift, $90,000 for two. A lift that is used costs $200,000 to operate. Tickets are $20 per day. How many lifts?
+E: \text{Days in season} = 14 \times 7 = 98
+E: \text{Revenue of one fully used lift} = 250 \times 98 \times 20 = \$490,000
+| **State** | **Prob.** | **One lift: revenue - cost** | **Profit** | **Two lifts: revenue - cost** | **Profit** |
+| Bad | 0.3 | 441,000 - 250,000 | 191,000 | 441,000 - 290,000 | 151,000 |
+| Normal | 0.5 | 490,000 - 250,000 | 240,000 | 735,000 - 490,000 | 245,000 |
+| Good | 0.2 | 490,000 - 250,000 | 240,000 | 931,000 - 490,000 | 441,000 |
+E: EV(\text{one lift}) = 0.3(191) + 0.5(240) + 0.2(240) = 225.3 \quad \text{(\$000)}
+E: EV(\text{two lifts}) = 0.3(151) + 0.5(245) + 0.2(441) = 256.0 \quad \text{(\$000)}
+F: fig-a-6 | 250 | Decision tree for the ski lifts, payoffs in $000 (textbook Fig. A.6)
+A: **Install two lifts.** In bad times the second lift is not run, so its operating cost is not incurred.
+
+## 8 M 4 1 Application
+Q: IKEA shows the importance of operations management to any organization. Identify eight activities its operations managers are involved in.
+A:
+- Product and service design (flat-pack furniture designed with cost and transport in mind).
+- Process design (self-service warehouse, customer assembly).
+- Location of stores and distribution centres.
+- Layout of the store to guide customer flow.
+- Capacity planning for stores, parking, restaurants and checkouts.
+- Supply chain management and supplier selection.
+- Inventory management and demand forecasting.
+- Quality management, workforce scheduling and sustainability.
+
+## 8 M 4 1 Application
+Q: Amazon.com receives millions of visits a day. What should its competitive priorities and operations strategy be?
+A: **Competitive priorities:** low-cost operations, delivery speed and on-time delivery, variety (a very wide assortment), consistent quality of the order and information, and volume flexibility for peak seasons.
+A: **Operations strategy:** fulfilment centres near demand, automated and scalable order picking, strong supplier relationships, reliable logistics partners, IT systems for accurate real-time inventory and order tracking, and temporary capacity for peaks.
+
+## 10 M 3 1 Productivity (manual 1.4)
+Q: Output is valued at $100 per unit and labour costs $50 an hour. Over four weeks: units 1,124, 1,310, 1,092, 981; labour $12,735, $14,842, $10,603, $9,526; material $21,041, $24,523, $20,442, $18,364; overhead $8,992, $10,480, $8,736, $7,848. Did recent process improvements raise multifactor and labour productivity?
+A:
+| **Week** | **1** | **2** | **3** | **4** |
+| Output value ($) | 112,400 | 131,000 | 109,200 | 98,100 |
+| Total input ($) | 42,768 | 49,845 | 39,781 | 35,738 |
+| Multifactor productivity | 2.63 | 2.63 | 2.75 | 2.75 |
+| Labour hours | 254.7 | 296.8 | 212.1 | 190.5 |
+| Units per labour hour | 4.41 | 4.41 | 5.15 | 5.15 |
+E: \text{Multifactor productivity} = \frac{\text{Output value}}{\text{Labour} + \text{material} + \text{overhead}}
+E: \text{Labour productivity} = \frac{\text{Units produced}}{\text{Labour hours}}
+A: **Both rose from week 3:** multifactor productivity by about 4.5% and labour productivity by about 16.7%.
+
+## 10 M 4 1 Productivity (manual 1.7)
+Q: A guitar maker makes 100 guitars a month, 80% of which are good and sell at $250. Each needs 10 labour hours at $10 and $40 of material; overhead is $4,000. Find labour and multifactor productivity. Which is best: raise price 10%, raise the good rate to 90%, or cut input costs 10%?
+E: \text{Output} = 80 \times 250 = \$20,000
+E: \text{Inputs} = 10,000 + 4,000 + 4,000 = \$18,000
+E: \text{Labour productivity} = \frac{20,000}{1,000} = \mathbf{\$20 \text{ per hour}}
+E: \text{Multifactor productivity} = \frac{20,000}{18,000} = \mathbf{1.11}
+A:
+| **Option** | **Output ($)** | **Input ($)** | **Multifactor productivity** |
+| Price up 10% | 22,000 | 18,000 | 1.22 |
+| Good rate 90% | 22,500 | 18,000 | 1.25 |
+| Costs down 10% | 20,000 | 16,200 | 1.23 |
+A: **Improve quality** (1.25).
+
+## 8 M 3 1 Decision tree (manual A.17)
+Q: A firm can buy one machine or two. P(high demand) = 0.8. With one machine the payoff is $120,000 if demand is low; if high, the best follow-up (subcontracting) gives $160,000. With two machines the payoff is $90,000 if demand is low and $180,000 if high. Draw the tree and decide.
+F: tree-machines | 250 | Decision tree for buying one or two machines
+E: EV(\text{One machine}) = 0.8(160,000) + 0.2(120,000) = \$152,000
+E: EV(\text{Two machines}) = 0.8(180,000) + 0.2(90,000) = \$162,000
+A: **Buy two machines**, expected payoff $162,000.

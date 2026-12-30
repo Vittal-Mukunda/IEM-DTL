@@ -1,0 +1,361 @@
+@UNIT IV | Managing Process Constraints and Planning Resources
+
+@PART A
+
+## 1 L 1 4 Constraint
+Q: Any factor that limits the performance of a system and restricts its output is a ___________.
+A: Constraint
+
+## 2 L 1 4 Constraint types
+Q: Name the three kinds of constraints.
+A: Physical, market and managerial constraints.
+
+## 1 L 1 4 Bottleneck
+Q: A resource whose available capacity limits the organization's ability to meet market demand is called a ___________.
+A: Bottleneck
+
+## 2 M 2 4 CCR
+Q: Distinguish between a bottleneck and a capacity constrained resource (CCR).
+A: The least-capacity process is a bottleneck if its output is less than market demand. It is a CCR if it is the least capable resource but still has capacity higher than market demand.
+
+## 1 M 1 4 TOC measures
+Q: In TOC, the rate at which a system generates money through sales is called ___________.
+A: Throughput
+
+## 2 M 1 4 TOC measures
+Q: Define inventory and operating expense in the theory of constraints.
+A: Inventory is all money invested in purchasing things the system intends to sell. Operating expense is all money spent to turn inventory into throughput.
+
+## 2 L 1 4 TOC steps
+Q: List the five steps of the theory of constraints.
+A: Identify the bottleneck; exploit it; subordinate all other decisions to it; elevate it; do not let inertia set in.
+
+## 1 M 2 4 TOC principle
+Q: An hour lost at a bottleneck is an hour lost for the ___________.
+A: Whole system
+
+## 1 L 1 4 Throughput time
+Q: The total elapsed time from the start to the finish of a job or customer being processed is the ___________ time.
+A: Throughput
+
+## 2 L 1 4 Identifying bottlenecks
+Q: How can a bottleneck be identified?
+A: It is the workstation with the highest total time per unit processed, or the highest average utilization and total workload.
+
+## 1 L 1 4 DBR
+Q: In the drum-buffer-rope system, the bottleneck schedule is the ___________.
+A: Drum
+
+## 2 M 2 4 DBR
+Q: What are the roles of the buffer and the rope in DBR?
+A: The buffer is a time buffer ahead of the bottleneck so that it is never starved. The rope ties the release of material to the bottleneck's rate, controlling work in process.
+
+## 1 L 1 4 Line balancing
+Q: Assigning work to stations in a line process to achieve the desired output rate with the fewest workstations is called ___________.
+A: Line balancing
+
+## 1 L 1 4 Precedence
+Q: A diagram showing work elements as circles and immediate predecessor relationships as arrows is a ___________ diagram.
+A: Precedence
+
+## 2 M 1 4 Cycle time
+Q: Define cycle time and write its relation with output rate.
+A: The maximum time allowed for work on a unit at each station. With desired output rate r:
+E: c = \frac{1}{r}
+
+## 2 M 1 4 Line measures
+Q: Write the formulae for theoretical minimum number of stations and line efficiency.
+E: TM = \frac{\sum t}{c} \quad \text{(rounded up)}
+E: \text{Efficiency (\%)} = \frac{\sum t}{nc} (100)
+E: \text{Balance delay (\%)} = 100 - \text{Efficiency (\%)}
+
+## 1 M 2 4 Mixed model
+Q: A line producing several items of the same family is called a ___________ line.
+A: Mixed-model
+
+## 1 L 1 4 ERP
+Q: Large integrated information systems that support many enterprise processes and data storage needs are called ___________ systems.
+A: Enterprise resource planning (ERP)
+
+## 2 L 1 4 MRP inputs
+Q: State the three key inputs of an MRP system.
+A: Bill of materials, master production schedule and inventory record database.
+
+## 1 L 2 4 Dependent demand
+Q: The demand for wheel rims used in making bicycles is an example of ___________ demand.
+A: Dependent
+
+## 1 L 1 4 BOM
+Q: A record of all components of an item, parent-component relationships and usage quantities is a ___________.
+A: Bill of materials (BOM)
+
+## 2 M 2 4 BOM terms
+Q: Distinguish between an end item and a purchased item.
+A: An end item is the final product sold to the customer (a parent but not a component). A purchased item has no components, comes from a supplier and has one or more parents.
+
+## 1 L 1 4 MPS
+Q: The schedule stating how many end items will be produced in specified time periods is the ___________.
+A: Master production schedule (MPS)
+
+## 1 M 1 4 ATP
+Q: The quantity of end items that marketing can promise to deliver on specified dates is ___________ inventory.
+A: Available-to-promise (ATP)
+
+## 2 M 2 4 Receipts
+Q: Differentiate between scheduled receipts and planned receipts.
+A: Scheduled receipts are orders already released to the shop or supplier but not yet received. Planned receipts are still at the planning stage and can change.
+
+## 2 L 1 4 Lot sizing
+Q: Name three lot-sizing rules used in MRP.
+A: Fixed order quantity (FOQ), periodic order quantity (POQ) and lot-for-lot (L4L).
+
+## 1 M 2 4 Safety stock
+Q: In MRP, safety stock is usually held for end items and ___________ items, and avoided for intermediate items.
+A: Purchased
+
+## 1 L 1 4 BOR
+Q: The service equivalent of a bill of materials is the ___________.
+A: Bill of resources (BOR)
+
+## 1 L 1 4 Contribution margin
+Q: The amount each product contributes to profit and overhead, ignoring fixed costs, is its ___________.
+A: Contribution margin
+
+@PART B
+
+## 8 M 2 4 TOC
+Q: What is the Theory of Constraints? Explain its five steps.
+A: TOC is a systematic management approach that actively manages the constraints that impede a firm's progress toward maximizing profit and using resources effectively. It focuses on making material flow rapidly through the whole system.
+A:
+- **Identify** the system bottleneck(s).
+- **Exploit** the bottleneck: keep it busy and schedule it to maximize throughput.
+- **Subordinate** all other decisions to step 2.
+- **Elevate** the bottleneck by adding capacity.
+- **Do not let inertia set in:** once it is broken, find the new constraint.
+
+## 10 M 2 4 TOC principles
+Q: State the seven key principles of the theory of constraints.
+A:
+- Balance flow, not capacity.
+- Maximizing output of every resource may not maximize system throughput.
+- An hour lost at a bottleneck is lost for the system; an hour saved at a non-bottleneck is a mirage.
+- Hold inventory only before bottlenecks and before assembly and shipping points.
+- Release work only as often as the bottleneck needs it; bottleneck flow should equal market demand.
+- Activating a non-bottleneck resource is not the same as utilizing a bottleneck resource.
+- Evaluate every capital investment by its global effect on throughput, inventory and operating expense.
+
+## 8 M 2 4 TOC measures
+Q: How do the TOC operational measures relate to financial measures?
+A:
+| **Measure** | **TOC view** | **Financial effect** |
+| Inventory (I) | Money invested in things to be sold | Decrease raises net profit, ROI, cash flow |
+| Throughput (T) | Rate of generating money through sales | Increase raises net profit, ROI, cash flow |
+| Operating expense (OE) | Money spent turning inventory into throughput | Decrease raises net profit, ROI, cash flow |
+| Utilization (U) | Average output rate / maximum capacity | Increase at the bottleneck raises net profit, ROI, cash flow |
+
+## 8 M 4 4 Bottlenecks
+Q: What are bottlenecks? How can they be relieved?
+A: A bottleneck is a resource whose capacity limits the firm's ability to meet demanded volume or mix. It can be internal or external.
+A: **Relieving bottlenecks**
+- Minimize idle time caused by delays elsewhere and give it all resources it needs.
+- Use larger batches per setup at the bottleneck so less time is lost to changeovers.
+- Add capacity: new equipment or facilities, more shifts or days, more employees.
+- Redesign the process (reengineering or improvement) or buy additional or faster machines.
+
+## 8 M 3 4 Service bottleneck
+Q: A bank processes approved loans in five steps: check documents (15 min), categorize loans (20 min), check credit (15 min) in parallel with data entry (12 min), and complete paperwork (10 min). Find the bottleneck, throughput time and maximum loans in a 5-hour day.
+F: fig-7-1 | 392 | Processing credit loan applications at First Community Bank (textbook Fig. 7.1)
+A: **Bottleneck:** categorizing loans, 20 minutes (highest time per loan).
+E: \text{Throughput time} = 15 + 20 + \max(15, 12) + 10 = \mathbf{60 \text{ minutes}}
+E: \text{Capacity} = \frac{60}{20} = 3 \text{ loans per hour} = \mathbf{15 \text{ loans in a day of 5 hours}}
+A: Actual time will exceed 60 minutes because of uneven arrivals and variation. Capacity of step 2 should be raised until another step becomes the bottleneck.
+
+## 10 H 3 4 Manufacturing bottleneck
+Q: Diablo Electronics makes products A, B, C, D. Routings (minutes per unit): A: V 30, Y 10, X 10. B: Y 10, X 20. C: W 5, Z 5, X 5, Y 5. D: W 15, Z 10, Y 5. Weekly demand: 60, 80, 80, 100. Each station has one worker and 2,400 minutes a week. Identify the bottleneck.
+A:
+F: fig-7-2 | 370 | Flowchart for Products A, B, C and D at Diablo Electronics (textbook Fig. 7.2)
+
+| **Station** | **A** | **B** | **C** | **D** | **Total (min)** |
+| V | 1,800 | 0 | 0 | 0 | 1,800 |
+| W | 0 | 0 | 400 | 1,500 | 1,900 |
+| X | 600 | 1,600 | 400 | 0 | **2,600** |
+| Y | 600 | 800 | 400 | 500 | 2,300 |
+| Z | 0 | 0 | 400 | 1,000 | 1,400 |
+A: **Station X is the bottleneck:** its load exceeds the 2,400 minutes available.
+
+## 16 H 4 4 Product mix
+Q: For Diablo Electronics above, prices are A $75, B $72, C $45, D $38 and material cost per unit A $10, B $5, C $5, D $10. Five workers are paid $18/hour for 40 hours; overhead is $8,500 a week. Compare weekly profit using (a) the traditional contribution-margin method and (b) the bottleneck method.
+E: \text{Contribution margin} = \text{Price} - \text{Material cost}
+A: Contribution margins: A 65, B 67, C 40, D 28.
+A: **(a) Traditional** (order B, A, C, D): X has 2,400 min. B 80 uses 1,600; A 60 uses 600; C gets 200 min, so 40 units; D 100. Mix: 60 A, 80 B, 40 C, 100 D.
+A: **(b) Bottleneck method** ranks by margin per minute at X: A 6.50, B 3.35, C 8.00, D unlimited (uses no X). Order D, C, A, B. D 100; C 80 (400 min); A 60 (600 min); B gets 1,400 min, so 70 units. Mix: 60 A, 70 B, 80 C, 100 D.
+A:
+| **Item ($)** | **Traditional** | **Bottleneck** |
+| Revenue | 15,860 | 16,940 |
+| Materials | -2,200 | -2,350 |
+| Labour | -3,600 | -3,600 |
+| Overhead | -8,500 | -8,500 |
+| **Profit** | **1,560** | **2,490** |
+A: The bottleneck method raises weekly profit by **$930** (about 60%).
+
+## 10 M 2 4 DBR
+Q: Explain the drum-buffer-rope system with a sketch.
+A: DBR is a TOC-based planning and control system that regulates the flow of work at the bottleneck or CCR.
+F: fig-7-3 | 392 | Drum-buffer-rope system (textbook Fig. 7.3)
+A:
+- **Drum:** the bottleneck schedule sets the pace of the whole plant.
+- **Buffer:** time buffer before the bottleneck keeps it from starving; a shipping buffer protects due dates.
+- **Rope:** ties material release to the drum so work in process does not build up.
+A: Material is pulled up to the bottleneck by the drum and pushed downstream after it.
+
+## 8 M 2 4 Line balancing
+Q: Explain line balancing and the managerial considerations involved.
+A: Line balancing assigns work elements to stations to achieve the desired output rate with the fewest, evenly loaded stations, obeying precedence. It is needed when a line is set up, its rate changes, or the product or process changes.
+A: **Considerations**
+- **Pacing:** movement of product as soon as the cycle time elapses; helps automation but lowers worker freedom.
+- **Behavioral factors:** high specialization and paced work can raise absenteeism, turnover and grievances.
+- **Number of models:** single-model or mixed-model lines.
+- **Cycle times:** efficiency varies with cycle time, so explore a range.
+
+## 16 H 3 4 Line balancing
+Q: A fertilizer spreader line must make 2,400 units in a 40-hour week. Elements (seconds, predecessors): A 40 (-), B 30 (A), C 50 (A), D 40 (B), E 6 (B), F 25 (C), G 15 (C), H 20 (D, E), I 18 (F, G). Draw the precedence diagram, find the cycle time, theoretical minimum, a balanced solution and its efficiency.
+F: fig-7-4 | 220 | Precedence diagram for assembling the fertilizer spreader (textbook Fig. 7.4)
+E: r = \frac{2,400}{40} = 60 \text{ units per hour}, \quad c = \frac{1}{r} = \mathbf{60 \text{ seconds}}
+E: TM = \frac{\sum t}{c} = \frac{244}{60} = 4.07 \Rightarrow \mathbf{5 \text{ stations}}
+A:
+| **Station** | **Elements** | **Time (s)** | **Idle (s)** |
+| S1 | A | 40 | 20 |
+| S2 | C | 50 | 10 |
+| S3 | B, F | 55 | 5 |
+| S4 | D, G | 55 | 5 |
+| S5 | E, H, I | 44 | 16 |
+| **Total** | | **244** | **56** |
+F: fig-7-5 | 210 | Line-balancing solution by station (textbook Fig. 7.5)
+E: \text{Efficiency} = \frac{244}{5 \times 60} (100) = \mathbf{81.3\%}
+E: \text{Balance delay} = 100 - 81.3 = 18.7\%
+
+## 8 M 2 4 ERP
+Q: Explain enterprise resource planning and how it helps resource planning.
+A: ERP is a large integrated information system built around a single comprehensive database that supports enterprise processes cutting across functions, units, regions, suppliers and customers.
+- A transaction entered once updates related applications (finance, HR, sales, supply).
+- **Modules:** human resources, manufacturing (MRP, scheduling), supply chain management, sales and marketing, customer service, accounting and finance.
+- **Benefits:** one view of operations, real-time information, streamlined data flow and better coordination.
+F: fig-16-1 | 300 | ERP application modules (textbook Fig. 16.1)
+
+## 10 M 2 4 MRP
+Q: With a block diagram, explain the inputs and outputs of an MRP system.
+A:
+F: fig-16-2 | 320 | Material requirements plan inputs (textbook Fig. 16.2)
+A: MRP manages dependent demand. It translates the MPS and other demand into requirements for subassemblies, components and materials.
+A: **Outputs:** material requirements plan; action notices (release orders, adjust due dates); priority reports (dispatch lists, supplier schedules); capacity reports (capacity requirements planning, finite capacity scheduling, input-output control); manufacturing resources plan and performance reports.
+F: fig-16-16 | 330 | MRP outputs (textbook Fig. 16.16)
+
+## 12 M 3 4 BOM
+Q: A ladder-back chair (A) uses 1 ladder-back subassembly (B), 1 seat subassembly (C), 2 front legs (D) and 4 leg supports (E). B uses 2 back legs (F) and 4 back slats (G). C uses 1 seat frame (H) and 1 cushion (I). H uses 4 boards (J). Draw the product structure and find the requirement of each item for 100 chairs.
+F: fig-16-4 | 300 | Bill of materials for a ladder-back chair (textbook Fig. 16.4)
+A:
+| **Item** | B | C | D | E | F | G | H | I | J |
+| **Quantity** | 100 | 100 | 200 | 400 | 200 | 400 | 100 | 100 | 400 |
+A: Intermediate items: B, C, H. Purchased items: D, E, F, G, I, J.
+
+## 14 H 3 4 MPS
+Q: Chair on-hand is 55, lot size 150, lead time 1 week. Forecasts for weeks 1-8 are 30, 30, 30, 30, 35, 35, 35, 35 and booked orders 38, 27, 24, 8, 0, 0, 0, 0. Prepare the MPS record with available-to-promise.
+A: Each week subtract the larger of forecast and booked orders; schedule 150 when the balance would go negative.
+F: fig-16-9 | 320 | MPS record with available-to-promise quantities (textbook Fig. 16.9)
+A: ATP week 1 = 55 - 38 = 17; week 2 = 150 - (27 + 24 + 8) = 91; week 7 = 150.
+
+## 14 H 3 4 MRP record
+Q: Seat subassembly C: gross requirements in weeks 1-8 are 150, 0, 0, 120, 0, 150, 120, 0; on hand 37; scheduled receipt 230 in week 1; lead time 2 weeks; FOQ 230. Complete the inventory record.
+A:
+E: \text{Projected on hand} = \text{Previous inventory} + \text{Receipts} - \text{Gross requirements}
+F: fig-16-12 | 330 | Completed inventory record for the seat subassembly (textbook Fig. 16.12)
+A: Week 4 would be short 3 units without a receipt; week 7 would be short 43 units. Releases are offset by the 2-week lead time.
+
+## 12 H 4 4 Lot sizing
+Q: For item C above, find the planned order releases using (a) POQ with P = 3 and (b) lot-for-lot. Compare the inventory carried with FOQ.
+A: **(a) POQ:** the first shortage is in week 4.
+E: \text{Lot size} = (120 + 0 + 150) - 117 = 153
+A: The next shortage is in week 7, with a lot of 120. **Releases: 153 in week 2, 120 in week 5.** On hand: 117, 117, 117, 150, 150, 0, 0, 0.
+F: fig-16-13 | 330 | The POQ (P = 3) rule for the seat subassembly (textbook Fig. 16.13)
+A: **(b) L4L:** receipts 3 (week 4), 150 (week 6), 120 (week 7). **Releases: 3 in week 2, 150 in week 4, 120 in week 5.** On hand: 117, 117, 117, 0, 0, 0, 0, 0.
+F: fig-16-14 | 330 | The L4L rule for the seat subassembly (textbook Fig. 16.14)
+A:
+| **Rule** | **Sum of weekly ending inventory** | **Orders** |
+| FOQ | 1,256 | 2 |
+| POQ | 651 | 2 |
+| L4L | 351 | 3 |
+A: L4L carries least inventory but orders most often; FOQ carries most.
+
+## 8 M 2 4 Planning factors
+Q: Explain the planning factors of an MRP inventory record.
+A:
+- **Planning lead time:** time from placing an order to receiving it: setup, processing, material handling and waiting. Too long raises holding cost; too short causes stockouts.
+- **Lot-sizing rules:** FOQ (fixed quantity set by capacity or full truckload), POQ (quantity covering P weeks of gross requirements), L4L (P = 1).
+- **Safety stock:** used for end and purchased items against uncertain orders and suppliers; a receipt is planned whenever the balance would fall below it.
+
+## 8 M 2 4 MRP and supply chain
+Q: How does MRP link with the core processes of the firm and its supply chain?
+A:
+- **Order fulfillment:** MRP and resource planning reside here; MPS drives order confirmations and due dates.
+- **Customer relationship:** orders feed the MPS; MPS tells sales what can be promised.
+- **New service/product development:** supplies updated bills of materials.
+- **Supplier relationship:** planned order releases become supplier schedules.
+A: Schedule changes affect both customers and suppliers, so avoid unnecessary fluctuations in planned order releases.
+F: fig-16-20 | 392 | MRP related information flows in the supply chain (textbook Fig. 16.20)
+
+## 8 M 2 4 Service resource planning
+Q: Explain resource planning for service providers with the bill of resources.
+A: Services cannot be inventoried, so planning focuses on maintaining capacity to serve. Dependent demand includes resources driven by forecasts of customer requests and planned support activities.
+A: **Bill of resources:** record of parent-component relationships and all materials, equipment time, staff and other resources with usage quantities and lead times.
+A: **Example:** treatment of an aneurysm has seven levels from discharge down to pre-operative testing; each level needs nurse and doctor hours, bed time, lab tests, meals and medicines. With a master schedule of admissions, the hospital can manage critical resources.
+F: fig-16-21 | 240 | Bill of resources for treating an aneurysm (textbook Fig. 16.21)
+
+## 16 H 4 4 Product mix (manual 7.4)
+Q: Products A and B sell at $55 and $65 with material and parts costs of $5 and $10; demand is 90 and 85 a week. Minutes at stations W, X, Y are A: 10, 10, 15 and B: 14, 20, 11. Each station has 2,400 minutes; three workers earn $6 an hour for 40 hours; overhead is $3,500. Find the bottleneck and compare the traditional and bottleneck product mixes.
+E: \text{Load at X} = 90(10) + 85(20) = 2,600 \text{ minutes} \quad (W = 2,090, \quad Y = 2,285)
+A: Only X exceeds 2,400 minutes, so **X is the bottleneck.**
+A: Contribution margins: A 50, B 55. Margin per minute at X:
+E: A = \frac{50}{10} = 5.00, \quad B = \frac{55}{20} = 2.75
+A:
+| **Item** | **Traditional (B first)** | **Bottleneck (A first)** |
+| Mix (A, B) | 70, 85 | 90, 75 |
+| Revenue ($) | 9,375 | 9,825 |
+| Materials ($) | 1,200 | 1,200 |
+| Labour + overhead ($) | 4,220 | 4,220 |
+| Profit ($) | 3,955 | 4,405 |
+A: The bottleneck method raises weekly profit by **$450**.
+
+## 16 H 4 4 Product mix (manual 7.10, 7.11)
+Q: Products A, B, C sell at $105, $95, $110 with material and parts costs $16, $12, $19; weekly demand 60, 80, 60. Minutes: A: W 12, X 10, Z 12; B: W 9, Y 15, Z 10; C: W 20, X 10, Y 5. Each station has 2,400 minutes; four workers earn $15 an hour for 40 hours; overhead is $9,000. Find the bottleneck and compare both product-mix methods.
+E: \text{Load at W} = 60(12) + 80(9) + 60(20) = 2,640 \text{ minutes}
+A: Other loads: X = 1,200, Y = 1,500, Z = 1,520. **W is the bottleneck.**
+A: Contribution margins: A 89, B 83, C 91. Margin per minute at W:
+E: A = \frac{89}{12} = 7.42, \quad B = \frac{83}{9} = 9.22, \quad C = \frac{91}{20} = 4.55
+A:
+| **Item** | **Traditional (C, A, B)** | **Bottleneck (B, A, C)** |
+| Mix (A, B, C) | 60, 53, 60 | 60, 80, 48 |
+| Revenue ($) | 17,935 | 19,180 |
+| Materials ($) | 2,736 | 2,832 |
+| Labour + overhead ($) | 11,400 | 11,400 |
+| Profit ($) | 3,799 | 4,948 |
+A: The bottleneck method raises weekly profit by **$1,149**.
+
+## 12 H 3 4 MPS and ATP (manual 15.11)
+Q: A valve has 10 units on hand, lot size 75 and lead time 1 week. Forecasts for weeks 1-8 are 40, 40, 40, 40, 30, 30, 50, 50 and booked orders 60, 45, 30, 35, 10, 5, 5, 0. Prepare the MPS with ATP.
+A:
+| **Week** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** |
+| Forecast | 40 | 40 | 40 | 40 | 30 | 30 | 50 | 50 |
+| Booked orders | 60 | 45 | 30 | 35 | 10 | 5 | 5 | 0 |
+| Projected on hand | 25 | 55 | 15 | 50 | 20 | 65 | 15 | 40 |
+| MPS quantity | 75 | 75 | | 75 | | 75 | | 75 |
+| MPS start | 75 | | 75 | | 75 | | 75 | |
+| ATP | 25 | 0 | | 30 | | 65 | | 75 |
+
+## 14 H 3 4 MRP record (manual 15.13)
+Q: A rotor assembly has gross requirements 65, 15, 45, 40, 80, 80, 80, 80 in weeks 1-8, a scheduled receipt of 150 in week 1, 20 on hand and a 2-week lead time. Find planned order releases for (a) FOQ 150, (b) L4L and (c) POQ with P = 2.
+A:
+| **Rule** | **Releases (week: quantity)** | **Ending on hand, weeks 1-8** |
+| FOQ 150 | 3: 150; 4: 150; 6: 150 | 105, 90, 45, 5, 75, 145, 65, 135 |
+| L4L | 3: 75; 4: 80; 5: 80; 6: 80 | 105, 90, 45, 5, 0, 0, 0, 0 |
+| POQ (P = 2) | 3: 155; 5: 160 | 105, 90, 45, 5, 80, 0, 80, 0 |
+A: L4L carries least inventory; POQ needs only two orders.

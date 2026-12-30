@@ -1,0 +1,20 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=7cm,xlabel={Units a year},ylabel={Total cost (\$000)},
+  xmin=0,xmax=1200,ymin=0,ymax=900,legend pos=north west,legend cell align=left,
+  grid=both,grid style={gray!20},label style={font=\small},tick label style={font=\footnotesize},
+  legend style={font=\footnotesize},scaled ticks=false,/pgf/number format/1000 sep={,}]
+\addplot[very thick,blue!70!black,domain=0:1200] {50+0.7*x};
+\addplot[very thick,red!80!black,domain=0:1200] {400+0.2*x};
+\legend{Process A,Process B}
+\draw[dashed] (axis cs:700,0) -- (axis cs:700,540) -- (axis cs:0,540);
+\addplot[only marks,mark=*,black] coordinates {(700,540)};
+\node[anchor=north west,font=\footnotesize,align=left] at (axis cs:700,540) {Break-even\\ 700 units};
+\end{axis}
+\end{tikzpicture}
+\end{document}
