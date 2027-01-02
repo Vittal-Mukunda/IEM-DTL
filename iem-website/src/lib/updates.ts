@@ -45,6 +45,8 @@ export interface StudyUpdate {
 
 const SEM5_CIE2 = "/notes/sem5/question-papers/cie-2-by-subject.pdf";
 const SEM5_ELECTIVE_CIE2 = "/notes/sem5/electives/cie-2-by-subject.pdf";
+const SEM5_CIE3 = "/notes/sem5/question-papers/cie-3-by-subject.pdf";
+const SEM5_ELECTIVE_CIE3 = "/notes/sem5/electives/cie-3-by-subject.pdf";
 const OM = "/notes/sem5/operations-management";
 const EIS = "/notes/sem5/enterprise-information-systems";
 const FAC = "/notes/sem5/finance-accounting-and-costing";
@@ -53,6 +55,44 @@ const SEM3_CIE2 = "/notes/sem3/question-papers/cie-2.pdf";
 const SEM3_ELECTIVE_CIE2 = "/notes/sem3/electives/cie-2.pdf";
 
 export const studyUpdates: StudyUpdate[] = [
+  {
+    date: "2027-01-02",
+    summary: "December 2026 Sem 5 CIE 3 and Improvement CIE papers",
+    items: [
+      {
+        sem: 5,
+        course: "Operations Management",
+        title: "Improvement CIE paper (14 Dec 2026)",
+        kind: "Question paper",
+        href: SEM5_CIE3,
+        note: "Page 8",
+      },
+      {
+        sem: 5,
+        course: "Finance, Accounting & Costing",
+        title: "Improvement CIE paper (15 Dec 2026)",
+        kind: "Question paper",
+        href: SEM5_CIE3,
+        note: "Page 13",
+      },
+      {
+        sem: 5,
+        course: "Quality Assurance",
+        title: "CIE 3 paper (15 Dec 2026)",
+        kind: "Question paper",
+        href: SEM5_CIE3,
+        note: "Page 24",
+      },
+      {
+        sem: 5,
+        course: "Enterprise Information Systems",
+        title: "CIE 3 paper (16 Dec 2026)",
+        kind: "Question paper",
+        href: SEM5_ELECTIVE_CIE3,
+        note: "First paper in the Electives CIE 3 PDF",
+      },
+    ],
+  },
   {
     date: "2026-12-15",
     summary: "Enterprise Information Systems: Unit IV supply chain chapter and the Unit V notes",
