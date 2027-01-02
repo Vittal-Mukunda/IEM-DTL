@@ -59,7 +59,7 @@ export const studyUpdates: StudyUpdate[] = [
   {
     date: "2027-01-02",
     summary: "Advanced Decision Modelling Units I–V, Sem 5 SEE papers and December 2026 CIE papers",
-    credit: "Advanced Decision Modelling notes contributed by Rishi P",
+    credit: "ADM notes contributed by Rishi P",
     items: [
       {
         sem: 5,
