@@ -67,7 +67,6 @@ export const studyUpdates: StudyUpdate[] = [
         title: "Unit I: Queuing Models",
         kind: "Notes",
         href: `${ADM}/unit-1-queuing-models.pdf`,
-        note: "Contributed by Rishi P",
       },
       {
         sem: 5,
@@ -75,7 +74,6 @@ export const studyUpdates: StudyUpdate[] = [
         title: "Unit II: Markov Chains",
         kind: "Notes",
         href: `${ADM}/unit-2-markov-chains.pdf`,
-        note: "Contributed by Rishi P",
       },
       {
         sem: 5,
@@ -83,7 +81,6 @@ export const studyUpdates: StudyUpdate[] = [
         title: "Unit III: Inventory Control Models",
         kind: "Notes",
         href: `${ADM}/unit-3-inventory-control-models.pdf`,
-        note: "Contributed by Rishi P",
       },
       {
         sem: 5,
@@ -91,7 +88,6 @@ export const studyUpdates: StudyUpdate[] = [
         title: "Unit IV: Replacement and Maintenance Models",
         kind: "Notes",
         href: `${ADM}/unit-4-replacement-and-maintenance-models.pdf`,
-        note: "Contributed by Rishi P",
       },
       {
         sem: 5,
@@ -99,7 +95,6 @@ export const studyUpdates: StudyUpdate[] = [
         title: "Unit V: Sequencing Problems (revised)",
         kind: "Notes",
         href: `${ADM}/unit-5-sequencing-problems.pdf`,
-        note: "Contributed by Rishi P",
       },
       {
         sem: 5,

@@ -1256,8 +1256,6 @@ export interface ResourceItem {
 export interface ResourceSubfolder {
   name: string;
   items: ResourceItem[];
-  /** Optional acknowledgement shown under the folder's files. */
-  credit?: string;
 }
 export interface ResourceFolder {
   sem: number;
@@ -2276,7 +2274,6 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
     {
       // IM355TBD — all five units.
       name: "Advanced Decision Modelling",
-      credit: "Notes contributed by Rishi P",
       items: [
         {
           label: "Unit I: Queuing Models",
