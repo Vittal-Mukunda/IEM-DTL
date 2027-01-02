@@ -1256,6 +1256,8 @@ export interface ResourceItem {
 export interface ResourceSubfolder {
   name: string;
   items: ResourceItem[];
+  /** Optional acknowledgement shown under the folder's files. */
+  credit?: string;
 }
 export interface ResourceFolder {
   sem: number;
@@ -1879,11 +1881,9 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
           size: "954 KB",
         },
         {
-          // Hidden: unlocked by clicking "Contact" in the footer.
           label: "SEE – Past Year Question Papers (2016–2026)",
           file: "/notes/sem5/question-papers/see-past-year-question-papers.pdf",
           size: "6.9 MB",
-          hidden: true,
         },
       ],
     },
@@ -1907,11 +1907,9 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
           size: "433 KB",
         },
         {
-          // Hidden with the rest of the Sem 5 SEE papers.
           label: "SEE – Past Year Question Papers",
           file: "/notes/sem5/electives/see-past-year-question-papers.pdf",
           size: "1.9 MB",
-          hidden: true,
         },
       ],
     },
@@ -2276,13 +2274,34 @@ const semesterSubfolders: Record<number, ResourceSubfolder[]> = {
       ],
     },
     {
-      // IM255TBD — only Unit V is in so far.
+      // IM355TBD — all five units.
       name: "Advanced Decision Modelling",
+      credit: "Notes contributed by Rishi P",
       items: [
+        {
+          label: "Unit I: Queuing Models",
+          file: "/notes/sem5/advanced-decision-modelling/unit-1-queuing-models.pdf",
+          size: "421 KB",
+        },
+        {
+          label: "Unit II: Markov Chains",
+          file: "/notes/sem5/advanced-decision-modelling/unit-2-markov-chains.pdf",
+          size: "432 KB",
+        },
+        {
+          label: "Unit III: Inventory Control Models",
+          file: "/notes/sem5/advanced-decision-modelling/unit-3-inventory-control-models.pdf",
+          size: "469 KB",
+        },
+        {
+          label: "Unit IV: Replacement and Maintenance Models",
+          file: "/notes/sem5/advanced-decision-modelling/unit-4-replacement-and-maintenance-models.pdf",
+          size: "401 KB",
+        },
         {
           label: "Unit V: Sequencing Problems",
           file: "/notes/sem5/advanced-decision-modelling/unit-5-sequencing-problems.pdf",
-          size: "2.0 MB",
+          size: "399 KB",
         },
       ],
     },

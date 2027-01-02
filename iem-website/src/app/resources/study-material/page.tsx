@@ -180,6 +180,11 @@ export default function StudyMaterialPage() {
                             Notes coming soon.
                           </p>
                         )}
+                        {sf.credit && (
+                          <p className="mt-2 ml-2 pl-6 text-xs italic text-text-muted">
+                            {sf.credit}
+                          </p>
+                        )}
                       </details>
                       );
                     })}

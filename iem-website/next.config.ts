@@ -130,7 +130,6 @@ const nextConfig: NextConfig = {
       // search results. A robots.txt Disallow would publish the URL, so a
       // noindex header on the file itself is used instead.
       ...[
-        "/notes/sem5/question-papers/see-past-year-question-papers.pdf",
         "/notes/sem5/operations-management/question-bank-model-answers.pdf",
         "/notes/sem5/operations-management/question-bank-unit-1.pdf",
         "/notes/sem5/operations-management/question-bank-unit-2.pdf",

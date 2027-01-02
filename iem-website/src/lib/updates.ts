@@ -49,6 +49,7 @@ const SEM5_CIE3 = "/notes/sem5/question-papers/cie-3-by-subject.pdf";
 const SEM5_ELECTIVE_CIE3 = "/notes/sem5/electives/cie-3-by-subject.pdf";
 const OM = "/notes/sem5/operations-management";
 const EIS = "/notes/sem5/enterprise-information-systems";
+const ADM = "/notes/sem5/advanced-decision-modelling";
 const FAC = "/notes/sem5/finance-accounting-and-costing";
 const STUDY_PAGE = "/resources/study-material";
 const SEM3_CIE2 = "/notes/sem3/question-papers/cie-2.pdf";
@@ -57,8 +58,65 @@ const SEM3_ELECTIVE_CIE2 = "/notes/sem3/electives/cie-2.pdf";
 export const studyUpdates: StudyUpdate[] = [
   {
     date: "2027-01-02",
-    summary: "December 2026 Sem 5 CIE 3 and Improvement CIE papers",
+    summary: "Advanced Decision Modelling Units I–V, Sem 5 SEE papers and December 2026 CIE papers",
+    credit: "Advanced Decision Modelling notes contributed by Rishi P",
     items: [
+      {
+        sem: 5,
+        course: "Advanced Decision Modelling",
+        title: "Unit I: Queuing Models",
+        kind: "Notes",
+        href: `${ADM}/unit-1-queuing-models.pdf`,
+        note: "Contributed by Rishi P",
+      },
+      {
+        sem: 5,
+        course: "Advanced Decision Modelling",
+        title: "Unit II: Markov Chains",
+        kind: "Notes",
+        href: `${ADM}/unit-2-markov-chains.pdf`,
+        note: "Contributed by Rishi P",
+      },
+      {
+        sem: 5,
+        course: "Advanced Decision Modelling",
+        title: "Unit III: Inventory Control Models",
+        kind: "Notes",
+        href: `${ADM}/unit-3-inventory-control-models.pdf`,
+        note: "Contributed by Rishi P",
+      },
+      {
+        sem: 5,
+        course: "Advanced Decision Modelling",
+        title: "Unit IV: Replacement and Maintenance Models",
+        kind: "Notes",
+        href: `${ADM}/unit-4-replacement-and-maintenance-models.pdf`,
+        note: "Contributed by Rishi P",
+      },
+      {
+        sem: 5,
+        course: "Advanced Decision Modelling",
+        title: "Unit V: Sequencing Problems (revised)",
+        kind: "Notes",
+        href: `${ADM}/unit-5-sequencing-problems.pdf`,
+        note: "Contributed by Rishi P",
+      },
+      {
+        sem: 5,
+        course: "All Sem 5 core courses",
+        title: "SEE past-year question papers (2016–2026)",
+        kind: "Question paper",
+        href: "/notes/sem5/question-papers/see-past-year-question-papers.pdf",
+        note: "Now listed for everyone",
+      },
+      {
+        sem: 5,
+        course: "Department Electives",
+        title: "SEE past-year question papers",
+        kind: "Question paper",
+        href: "/notes/sem5/electives/see-past-year-question-papers.pdf",
+        note: "Now listed for everyone",
+      },
       {
         sem: 5,
         course: "Operations Management",
